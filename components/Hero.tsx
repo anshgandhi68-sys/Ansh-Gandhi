@@ -63,6 +63,9 @@ export default function Hero() {
 
   // GSAP Entrance Sequence & Floating Animations
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
     const ctx = gsap.context(() => {
       // 1. Entrance timeline
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });

@@ -1,38 +1,9 @@
 'use client';
 
-import React, { useRef, useEffect } from 'react';
+import React from 'react';
 import { Icon } from '@iconify/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export default function Philosophy() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (cardsRef.current) {
-        gsap.from(cardsRef.current.children, {
-          scrollTrigger: {
-            trigger: cardsRef.current,
-            start: 'top 80%',
-          },
-          opacity: 0,
-          y: 40,
-          stagger: 0.18,
-          duration: 0.85,
-          ease: 'power2.out',
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   const pillars = [
     {
       title: 'BUILD',
@@ -42,6 +13,8 @@ export default function Philosophy() {
       icon: 'solar:code-square-bold-duotone',
       accent: '#FF9F5A',
       num: '01',
+      href: '#ventures',
+      cta: 'Explore Builds',
     },
     {
       title: 'EXPLORE',
@@ -51,6 +24,8 @@ export default function Philosophy() {
       icon: 'solar:planet-bold-duotone',
       accent: '#2F6B4F',
       num: '02',
+      href: '#research',
+      cta: 'Explore Research',
     },
     {
       title: 'COMPETE',
@@ -60,13 +35,14 @@ export default function Philosophy() {
       icon: 'solar:crown-bold-duotone',
       accent: '#FF6F61',
       num: '03',
+      href: '#achievements',
+      cta: 'View Milestones',
     },
   ];
 
   return (
     <section
       id="philosophy"
-      ref={sectionRef}
       className="py-24 md:py-32 relative border-t border-ink/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -91,7 +67,7 @@ export default function Philosophy() {
         </div>
 
         {/* 3 Editorial Columns */}
-        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {pillars.map((item) => (
             <div
               key={item.title}
@@ -142,9 +118,12 @@ export default function Philosophy() {
               {/* Bottom Tag */}
               <div className="mt-8 pt-4 border-t border-ink/10 flex items-center justify-between text-[11px] font-mono text-ink/50">
                 <span>ETHOS PILLAR</span>
-                <span className="text-ink font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                  Read In Detail &rarr;
-                </span>
+                <a
+                  href={item.href}
+                  className="text-ink hover:text-kelp font-semibold group-hover:translate-x-1 transition-all inline-flex items-center gap-1"
+                >
+                  {item.cta} &rarr;
+                </a>
               </div>
             </div>
           ))}

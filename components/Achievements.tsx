@@ -1,46 +1,16 @@
 'use client';
 
-import React, { useRef, useEffect } from 'react';
+import React from 'react';
 import { Icon } from '@iconify/react';
 import { achievementsData } from '@/data/achievements';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export default function Achievements() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (timelineRef.current) {
-        gsap.from(timelineRef.current.children, {
-          scrollTrigger: {
-            trigger: timelineRef.current,
-            start: 'top 80%',
-          },
-          opacity: 0,
-          y: 35,
-          stagger: 0.15,
-          duration: 0.8,
-          ease: 'power2.out',
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   const chessAchievement = achievementsData.find((a) => a.category === 'CHESS');
   const otherAchievements = achievementsData.filter((a) => a.category !== 'CHESS');
 
   return (
     <section
       id="achievements"
-      ref={sectionRef}
       className="py-24 md:py-32 relative border-t border-ink/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -147,7 +117,7 @@ export default function Achievements() {
         )}
 
         {/* Milestone Timeline Cards */}
-        <div ref={timelineRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {otherAchievements.map((item, idx) => (
             <div
               key={item.id}
