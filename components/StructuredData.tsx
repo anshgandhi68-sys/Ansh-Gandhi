@@ -11,7 +11,7 @@ export default function StructuredData() {
         url: 'https://ansh-gandhi.vercel.app',
         name: 'Ansh Gandhi — Official Digital Identity Platform',
         description:
-          'Official digital identity platform and profile of Ansh Gandhi — Founder of Polyglot and Workivo, Technology Builder, and Independent Researcher.',
+          'Official digital identity platform and profile of Ansh Gandhi — Founder of flomera.in (old name: Polyglot) and Workivo, Technology Builder, and Independent Researcher.',
         isPartOf: {
           '@id': 'https://ansh-gandhi.vercel.app/#website'
         },
@@ -44,7 +44,7 @@ export default function StructuredData() {
           name: 'Newton School of Technology, S-VYASA University'
         },
         description:
-          'Ansh Gandhi is an entrepreneur, B.Tech CSE (AI & ML) student, founder of Polyglot and Workivo, and independent researcher exploring applied AI, software supply-chain security, accessible mobility, and higher-dimensional spacetime.',
+          'Ansh Gandhi is an entrepreneur, B.Tech CSE (AI & ML) student, founder of flomera.in (old name: Polyglot) and Workivo, and independent researcher exploring applied AI, software supply-chain security, accessible mobility, and higher-dimensional spacetime.',
         sameAs: [
           'https://www.linkedin.com/in/ansh-a-gandhi-76257b420/',
           'https://www.instagram.com/anshhgandhii_/',
@@ -71,7 +71,8 @@ export default function StructuredData() {
       {
         '@type': 'Organization',
         '@id': 'https://polyglot-one-mauve.vercel.app/#organization',
-        name: 'Polyglot',
+        name: 'flomera.in',
+        alternateName: 'Polyglot',
         url: 'https://polyglot-one-mauve.vercel.app',
         description:
           'Real-time full-duplex multilingual voice and video calling platform with live speech translation and captions.',
@@ -114,7 +115,7 @@ export default function StructuredData() {
             name: 'Who is Ansh Gandhi?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Ansh Gandhi (also known as Ansh A Gandhi) is a B.Tech CSE (AI & ML) student at Newton School of Technology, S-VYASA University, entrepreneur, technology builder, and independent researcher. He is the founder of Polyglot (polyglot-one-mauve.vercel.app) and Workivo (workivo.in).'
+              text: 'Ansh Gandhi (also known as Ansh A Gandhi) is a B.Tech CSE (AI & ML) student at Newton School of Technology, S-VYASA University, entrepreneur, technology builder, and independent researcher. He is the founder of flomera.in (old name: Polyglot, polyglot-one-mauve.vercel.app) and Workivo (workivo.in).'
             }
           },
           {
@@ -122,7 +123,7 @@ export default function StructuredData() {
             name: 'What projects and websites has Ansh Gandhi built?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Ansh Gandhi has built and deployed Polyglot, Workivo, Evalipie.in, Evalipie Market, PATH (Journey Continuity Engine), Supply Chain Sentinel 2.0, CIVORA (Engineering MCP Server), GridGuard, TraceZero, LLM Playground, Workivo UPI Gateway, and Digital Detective Systems Labs.'
+              text: 'Ansh Gandhi has built and deployed flomera.in (old name: Polyglot), Workivo, Evalipie.in, Evalipie Market, PATH (Journey Continuity Engine), Supply Chain Sentinel 2.0, CIVORA (Engineering MCP Server), GridGuard, TraceZero, LLM Playground, Workivo UPI Gateway, and Digital Detective Systems Labs.'
             }
           }
         ]

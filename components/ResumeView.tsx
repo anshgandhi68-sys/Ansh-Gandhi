@@ -112,19 +112,25 @@ export default function ResumeView() {
             {/* Verified Direct Links Bar */}
             <nav
               aria-label="Resume verified profile and product links"
-              className="mt-4 pt-4 border-t border-ink/10 flex flex-wrap gap-2"
+              className="mt-4 pt-4 border-t border-ink/10 flex flex-wrap items-start gap-2"
             >
               {resumeData.header.quickLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-butter/70 border border-ink/15 hover:border-ink/40 text-xs font-mono text-ink transition-colors print:bg-transparent print:border-ink/30"
-                >
-                  <span>{item.label}</span>
-                  <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 text-ink/60 print:hidden" />
-                </a>
+                <div key={item.label} className="inline-flex flex-col">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-butter/70 border border-ink/15 hover:border-ink/40 text-xs font-mono text-ink transition-colors print:bg-transparent print:border-ink/30"
+                  >
+                    <span>{item.label}</span>
+                    <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 text-ink/60 print:hidden" />
+                  </a>
+                  {item.oldName && (
+                    <span className="text-[9px] font-mono text-ink/55 mt-0.5 pl-2">
+                      {item.oldName}
+                    </span>
+                  )}
+                </div>
               ))}
             </nav>
           </header>
@@ -178,15 +184,22 @@ export default function ResumeView() {
                       </h3>
                       <span className="text-xs text-ink/60">&mdash; {exp.role}</span>
                       {exp.url && (
-                        <a
-                          href={exp.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-mono text-kelp hover:underline inline-flex items-center gap-0.5"
-                        >
-                          <span>{exp.url.replace('https://', '')}</span>
-                          <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 print:hidden" />
-                        </a>
+                        <span className="inline-flex flex-col">
+                          <a
+                            href={exp.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-mono text-kelp hover:underline inline-flex items-center gap-0.5"
+                          >
+                            <span>{exp.url.replace('https://', '')}</span>
+                            <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 print:hidden" />
+                          </a>
+                          {exp.oldName && (
+                            <span className="text-[10px] font-mono text-ink/55 leading-tight">
+                              {exp.oldName}
+                            </span>
+                          )}
+                        </span>
                       )}
                     </div>
                     <span className="text-xs font-mono text-ink/65">
@@ -240,19 +253,26 @@ export default function ResumeView() {
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap gap-1.5">
-                        {proj.links.map((link) => (
-                          <a
-                            key={link.url}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-ink/20 hover:border-kelp text-[11px] font-mono text-kelp hover:underline transition-colors"
-                          >
-                            <span>{link.label}</span>
-                            <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 print:hidden" />
-                          </a>
-                        ))}
+                      <div className="flex flex-col sm:items-end">
+                        <div className="flex flex-wrap gap-1.5">
+                          {proj.links.map((link) => (
+                            <a
+                              key={link.url}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-ink/20 hover:border-kelp text-[11px] font-mono text-kelp hover:underline transition-colors"
+                            >
+                              <span>{link.label}</span>
+                              <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 print:hidden" />
+                            </a>
+                          ))}
+                        </div>
+                        {proj.oldName && (
+                          <span className="text-[10px] font-mono text-ink/55 mt-1">
+                            {proj.oldName}
+                          </span>
+                        )}
                       </div>
                     </div>
 

@@ -5,17 +5,19 @@ import StructuredData from '@/components/StructuredData';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ansh-gandhi.vercel.app'),
-  title: 'Ansh Gandhi — Founder · Polyglot & Workivo · Technology Builder & Researcher',
+  title: 'Ansh Gandhi — Founder · flomera.in & Workivo · Technology Builder & Researcher',
   description:
-    'Official digital identity platform and live project directory of Ansh Gandhi. Founder of Polyglot and Workivo, B.Tech CSE (AI & ML) builder across real-time AI, cybersecurity, MCP agents, accessible mobility, and theoretical physics.',
+    'Official digital identity platform and live project directory of Ansh Gandhi. Founder of flomera.in (old name: Polyglot) and Workivo, B.Tech CSE (AI & ML) builder across real-time AI, cybersecurity, MCP agents, accessible mobility, and theoretical physics.',
   keywords: [
     'Who is Ansh Gandhi',
     'Ansh Gandhi',
     'Ansh A Gandhi',
     'Ansh Gandhi Resume',
+    'Ansh Gandhi flomera.in',
+    'flomera.in',
     'Ansh Gandhi Polyglot',
-    'Ansh Gandhi Workivo',
     'Polyglot Call',
+    'Ansh Gandhi Workivo',
     'Workivo',
     'Evalipie',
     'Supply Chain Sentinel',
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     url: 'https://ansh-gandhi.vercel.app',
     title: 'Ansh Gandhi — Founder · Technology Builder · Independent Researcher',
     description:
-      'Official portfolio & live project directory of Ansh Gandhi — Founder of Polyglot and Workivo, shipping full-stack AI, security, and systems products.',
+      'Official portfolio & live project directory of Ansh Gandhi — Founder of flomera.in (old name: Polyglot) and Workivo, shipping full-stack AI, security, and systems products.',
     siteName: 'Ansh Gandhi Official Website',
     images: [
       {
@@ -53,7 +55,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Ansh Gandhi — Founder · Technology Builder · Independent Researcher',
     description:
-      'Official portfolio & live project directory of Ansh Gandhi — Polyglot, Workivo, Evalipie, PATH, Supply Chain Sentinel 2.0, CIVORA, GridGuard & TraceZero.',
+      'Official portfolio & live project directory of Ansh Gandhi — flomera.in (old name: Polyglot), Workivo, Evalipie, PATH, Supply Chain Sentinel 2.0, CIVORA, GridGuard & TraceZero.',
     images: ['https://ansh-gandhi.vercel.app/images/ansh-gandhi.jpg'],
   },
   robots: {

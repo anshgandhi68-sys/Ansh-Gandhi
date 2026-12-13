@@ -94,6 +94,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </a>
           ))}
         </div>
+        {project.oldName && (
+          <p className="mt-1.5 text-[11px] font-mono text-ink/55">
+            Old name: {project.oldName}
+          </p>
+        )}
 
         <p className="mt-6 text-base text-ink/80 leading-relaxed font-medium">
           {project.description}

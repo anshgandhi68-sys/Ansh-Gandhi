@@ -148,6 +148,9 @@ export default function Contact() {
                       <div>
                         <p className="text-xs font-semibold text-butter">{item.name}</p>
                         <p className="text-[10px] font-mono text-butter/60">{item.handle}</p>
+                        {item.note && (
+                          <p className="text-[9px] font-mono text-butter/50 mt-0.5">{item.note}</p>
+                        )}
                       </div>
                     </div>
                     <Icon
@@ -265,7 +268,7 @@ export default function Contact() {
                     className="w-full px-4 py-3 bg-ink/50 border border-butter/20 rounded-xl text-butter text-sm focus:outline-none focus:border-lemon transition-colors"
                   >
                     <option value="Venture & Collaboration">Venture &amp; Collaboration</option>
-                    <option value="Polyglot Discussion">Polyglot Platform Discussion</option>
+                    <option value="flomera.in Discussion">flomera.in (Old name: Polyglot) Discussion</option>
                     <option value="Workivo Discussion">Workivo Marketplace Discussion</option>
                     <option value="Technology & AI Architecture">Technology &amp; AI Architecture</option>
                     <option value="Research & Theoretical Inquiries">Research &amp; Theoretical Inquiries</option>

@@ -4,9 +4,9 @@ import Footer from '@/components/Footer';
 import ResumeView from '@/components/ResumeView';
 
 export const metadata: Metadata = {
-  title: 'Resume — Ansh Gandhi | Polyglot, Workivo, AI & Full-Stack Engineering',
+  title: 'Resume — Ansh Gandhi | flomera.in, Workivo, AI & Full-Stack Engineering',
   description:
-    'Complete interactive resume and live project directory of Ansh Gandhi — B.Tech CSE (AI & ML), Founder of Polyglot and Workivo, spanning full-stack web, real-time AI, cybersecurity, and MCP engineering.',
+    'Complete interactive resume and live project directory of Ansh Gandhi — B.Tech CSE (AI & ML), Founder of flomera.in (old name: Polyglot) and Workivo, spanning full-stack web, real-time AI, cybersecurity, and MCP engineering.',
   alternates: {
     canonical: 'https://ansh-gandhi.vercel.app/resume',
   },

@@ -43,7 +43,7 @@ export default function Footer() {
             ANSH GANDHI.
           </h2>
           <p className="mt-4 text-xs sm:text-sm font-mono tracking-widest uppercase text-butter/60">
-            Founder (Polyglot &middot; Workivo) &middot; Technology Builder &middot; Independent Researcher
+            Founder (flomera.in &middot; Workivo) &middot; Technology Builder &middot; Independent Researcher
           </p>
         </div>
 

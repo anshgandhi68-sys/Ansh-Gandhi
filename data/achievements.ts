@@ -26,9 +26,9 @@ export const achievementsData: Achievement[] = [
     certificatePlaceholder: true
   },
   {
-    id: 'polyglot-venture',
+    id: 'flomera-venture',
     category: 'VENTURE',
-    title: 'Founder & Lead Architect — Polyglot',
+    title: 'Founder & Lead Architect — flomera.in (Old name: Polyglot)',
     roleOrHonor: 'Founder',
     year: 'Active Platform',
     details:

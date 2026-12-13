@@ -233,7 +233,8 @@ export default function Hero() {
               </p>
               <p className="text-sm md:text-base text-ink/75 leading-relaxed">
                 Entrepreneur, B.Tech CSE (AI &amp; ML) student, and technology builder behind{' '}
-                <strong className="font-semibold text-ink">Polyglot</strong> and{' '}
+                <strong className="font-semibold text-ink">flomera.in</strong>{' '}
+                <span className="text-xs text-ink/55">(old name: Polyglot)</span> and{' '}
                 <strong className="font-semibold text-ink">Workivo</strong>—shipping real-time AI
                 systems, security tooling, and accessible platforms alongside independent research in
                 dimensions, time, and space.
@@ -317,7 +318,7 @@ export default function Hero() {
 
               {/* Bottom Footer Bar */}
               <div className="border-t border-ink/10 pt-2 flex items-center justify-between text-[11px] text-ink/70 z-10 font-medium">
-                <span className="text-ink font-semibold">POLYGLOT &middot; WORKIVO</span>
+                <span className="text-ink font-semibold">FLOMERA.IN &middot; WORKIVO</span>
                 <span className="text-ink/50 uppercase tracking-wider text-[10px]">FOUNDER &amp; BUILDER</span>
               </div>
             </div>
@@ -336,20 +337,25 @@ export default function Hero() {
                 </span>
               </div>
               <div className="mt-1 flex flex-col gap-0.5">
-                <a
-                  href="https://polyglot-one-mauve.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-semibold text-ink hover:text-kelp inline-flex items-center gap-1"
-                >
-                  <span>POLYGLOT</span>
-                  <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 text-kelp" />
-                </a>
+                <div>
+                  <a
+                    href="https://polyglot-one-mauve.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-ink hover:text-kelp inline-flex items-center gap-1"
+                  >
+                    <span>FLOMERA.IN</span>
+                    <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 text-kelp" />
+                  </a>
+                  <span className="block text-[9px] font-mono text-ink/55 leading-tight">
+                    Old name: Polyglot
+                  </span>
+                </div>
                 <a
                   href="https://workivo.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] font-medium text-ink/75 hover:text-kelp inline-flex items-center gap-1"
+                  className="text-[11px] font-medium text-ink/75 hover:text-kelp inline-flex items-center gap-1 mt-0.5"
                 >
                   <span>WORKIVO.IN</span>
                   <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 text-apricot" />
@@ -399,21 +405,26 @@ export default function Hero() {
             </div>
             <div className="mt-3">
               <p className="text-3xl font-medium tracking-tight text-ink font-sans">
-                Polyglot &amp; Workivo
+                flomera.in &amp; Workivo
               </p>
               <p className="text-xs text-ink/70 mt-1">
                 Real-time multilingual WebRTC calling and verified local home-services marketplace.
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <a
-                  href="https://polyglot-one-mauve.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ink text-butter hover:bg-kelp text-[11px] font-mono transition-colors"
-                >
-                  <span>Polyglot</span>
-                  <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3" />
-                </a>
+              <div className="mt-3 flex flex-wrap items-start gap-2">
+                <div>
+                  <a
+                    href="https://polyglot-one-mauve.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ink text-butter hover:bg-kelp text-[11px] font-mono transition-colors"
+                  >
+                    <span>flomera.in</span>
+                    <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3" />
+                  </a>
+                  <span className="block text-[9px] font-mono text-ink/55 mt-0.5 pl-1">
+                    Old name: Polyglot
+                  </span>
+                </div>
                 <a
                   href="https://workivo.in"
                   target="_blank"

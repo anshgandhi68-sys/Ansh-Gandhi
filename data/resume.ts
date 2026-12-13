@@ -1,6 +1,7 @@
 export interface ResumeLink {
   label: string;
   url: string;
+  oldName?: string;
 }
 
 export interface ResumeExperience {
@@ -11,12 +12,14 @@ export interface ResumeExperience {
   period: string;
   location: string;
   url?: string;
+  oldName?: string;
   bullets: string[];
 }
 
 export interface ResumeProject {
   id: string;
   name: string;
+  oldName?: string;
   subtitle: string;
   role: string;
   stack: string[];
@@ -45,13 +48,13 @@ export const resumeData = {
       { label: 'GitHub', url: 'https://github.com/anshgandhi68-sys' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ansh-a-gandhi-76257b420/' },
       { label: 'Portfolio', url: 'https://ansh-gandhi.vercel.app' },
-      { label: 'Polyglot', url: 'https://polyglot-one-mauve.vercel.app' },
+      { label: 'flomera.in', url: 'https://polyglot-one-mauve.vercel.app', oldName: 'Old name: Polyglot' },
       { label: 'Workivo', url: 'https://workivo.in' },
       { label: 'Evalipie', url: 'https://www.evalipie.in' }
-    ]
+    ] as ResumeLink[]
   },
   profile:
-    'Computer Science and AI/ML undergraduate and independent builder shipping full-stack products, real-time AI communication systems, cybersecurity tools, and autonomous agent workflows. Founder of Polyglot and Workivo, with 10+ live deployed web applications and 20+ hackathons across AI, developer tooling, accessibility, fintech, and energy systems.',
+    'Computer Science and AI/ML undergraduate and independent builder shipping full-stack products, real-time AI communication systems, cybersecurity tools, and autonomous agent workflows. Founder of flomera.in (old name: Polyglot) and Workivo, with 10+ live deployed web applications and 20+ hackathons across AI, developer tooling, accessibility, fintech, and energy systems.',
   education: [
     {
       degree: 'B.Tech, Computer Science & Engineering (Artificial Intelligence & Machine Learning)',
@@ -63,13 +66,14 @@ export const resumeData = {
   ],
   experience: [
     {
-      id: 'exp-polyglot',
-      title: 'Polyglot',
-      organization: 'Polyglot Call',
+      id: 'exp-flomera',
+      title: 'flomera.in',
+      organization: 'flomera.in',
       role: 'Founder & Lead Full-Stack / AI Architect',
       period: '2026 – Present',
       location: 'Remote / India',
       url: 'https://polyglot-one-mauve.vercel.app',
+      oldName: 'Old name: Polyglot',
       bullets: [
         'Founded and independently architected a full-duplex real-time multilingual voice and video calling platform where each participant speaks in their native tongue and hears live translated speech with synchronized captions.',
         'Engineered a monorepo spanning Next.js 16 web (polyglot-one-mauve.vercel.app), Expo SDK 58 React Native mobile (CallKit/PushKit/Telecom), NestJS + Socket.IO control plane, and LiveKit WebRTC SFU media routing.',
@@ -93,13 +97,14 @@ export const resumeData = {
   ] as ResumeExperience[],
   projects: [
     {
-      id: 'proj-polyglot',
-      name: 'POLYGLOT',
+      id: 'proj-flomera',
+      name: 'FLOMERA.IN',
+      oldName: 'Old name: Polyglot',
       subtitle: 'Real-Time Multilingual Voice & Video Calling Platform',
       role: 'Founder & Lead Architect',
       stack: ['Next.js 16', 'React Native (Expo)', 'NestJS', 'LiveKit / WebRTC', 'Socket.IO', 'Gemini Live', 'AI4Bharat', 'PostgreSQL', 'Redis'],
       links: [
-        { label: 'Live Product', url: 'https://polyglot-one-mauve.vercel.app' },
+        { label: 'flomera.in', url: 'https://polyglot-one-mauve.vercel.app', oldName: 'Old name: Polyglot' },
         { label: 'Web App', url: 'https://polyglot-one-mauve.vercel.app/app' }
       ],
       bullets: [

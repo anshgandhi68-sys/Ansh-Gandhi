@@ -114,7 +114,8 @@ export default function About() {
 
               <p className="text-sm sm:text-base text-ink/70">
                 Driven by a first-principles mindset, Ansh builds software to remove real-world frictions. As founder of{' '}
-                <strong>Polyglot</strong> (polyglot-one-mauve.vercel.app), he engineered a full-duplex multilingual calling platform combining LiveKit WebRTC, Gemini Live, and AI4Bharat Indic speech models. Through{' '}
+                <strong>flomera.in</strong>{' '}
+                <span className="text-xs text-ink/55">(old name: Polyglot)</span>, he engineered a full-duplex multilingual calling platform combining LiveKit WebRTC, Gemini Live, and AI4Bharat Indic speech models. Through{' '}
                 <strong>Workivo</strong> (workivo.in), he connects households with verified local service professionals.
               </p>
 

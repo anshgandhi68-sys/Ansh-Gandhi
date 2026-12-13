@@ -2,6 +2,7 @@ export interface SocialLink {
   name: string;
   url: string;
   handle: string;
+  note?: string;
   icon: string;
   category: 'social' | 'venture' | 'code';
 }
@@ -22,9 +23,10 @@ export const socialLinks: SocialLink[] = [
     category: 'social'
   },
   {
-    name: 'Polyglot',
+    name: 'flomera.in',
     url: 'https://polyglot-one-mauve.vercel.app',
     handle: 'polyglot-one-mauve.vercel.app',
+    note: 'Old name: Polyglot',
     icon: 'solar:chat-round-call-bold-duotone',
     category: 'venture'
   },

@@ -31,6 +31,7 @@ export interface Project {
   secondaryUrl?: string;
   secondaryLabel?: string;
   githubUrl?: string;
+  oldName?: string;
   links?: ProjectLink[];
   isExternalLink?: boolean;
   featured: boolean;
@@ -40,13 +41,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'polyglot',
+    id: 'flomera',
     number: '01',
-    title: 'POLYGLOT',
+    title: 'FLOMERA.IN',
+    oldName: 'Polyglot',
     role: 'Founder & Lead Architect',
     tagline: 'Real-Time Multilingual Voice & Video Calling Platform',
     description:
-      'A full-duplex multilingual calling platform where each participant speaks in their native language and hears live translated speech in their preferred language with synchronized real-time captions.',
+      'A full-duplex multilingual calling platform (formerly Polyglot) where each participant speaks in their native language and hears live translated speech in their preferred language with synchronized real-time captions.',
     details: {
       problem:
         'Cross-lingual voice and video conversations break down when participants lack a shared language, and existing translation tools rely on turn-taking text delays rather than natural real-time audio.',
@@ -55,7 +57,7 @@ export const projects: Project[] = [
       architecture:
         'Monorepo control plane (NestJS, PostgreSQL, Redis, Socket.IO), LiveKit SFU translation worker performing per-direction STT -> MT -> TTS with audio ducking, Expo SDK 58 custom dev client (CallKit/PushKit/Telecom), and AI4Bharat IndicConformer/IndicTrans2/Indic Parler-TTS.',
       impact:
-        'Deployed live web product at polyglot-one-mauve.vercel.app with automated backend E2E verification across PostgreSQL, Redis, and LiveKit SFU.'
+        'Deployed live web product at polyglot-one-mauve.vercel.app (rebranding to flomera.in) with automated backend E2E verification across PostgreSQL, Redis, and LiveKit SFU.'
     },
     category: 'AI & Real-Time Comms',
     group: 'Ventures',
@@ -74,7 +76,7 @@ export const projects: Project[] = [
     secondaryUrl: 'https://polyglot-one-mauve.vercel.app/app',
     secondaryLabel: 'Launch App',
     links: [
-      { label: 'Product Site', url: 'https://polyglot-one-mauve.vercel.app', kind: 'live' },
+      { label: 'flomera.in', url: 'https://polyglot-one-mauve.vercel.app', kind: 'live' },
       { label: 'Web App', url: 'https://polyglot-one-mauve.vercel.app/app', kind: 'app' }
     ],
     isExternalLink: true,
