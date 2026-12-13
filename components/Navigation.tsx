@@ -1,27 +1,36 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Icon } from '@iconify/react';
 
 const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Ventures', href: '#ventures' },
-  { name: 'Research', href: '#research' },
-  { name: 'Achievements', href: '#achievements' },
-  { name: 'Journey', href: '#journey' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'About', href: '/#about', sectionId: 'about' },
+  { name: 'Projects', href: '/#ventures', sectionId: 'ventures' },
+  { name: 'Research', href: '/#research', sectionId: 'research' },
+  { name: 'Milestones', href: '/#achievements', sectionId: 'achievements' },
+  { name: 'Journey', href: '/#journey', sectionId: 'journey' },
+  { name: 'Resume', href: '/resume', sectionId: 'resume' },
+  { name: 'Contact', href: '/#contact', sectionId: 'contact' },
 ];
 
 export default function Navigation() {
+  const pathname = usePathname();
+  const isResumePage = pathname === '/resume';
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
+    if (isResumePage) {
+      setActiveSection('resume');
+      return;
+    }
+
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      // Simple intersection check for active nav link
       const sections = ['home', 'about', 'ventures', 'research', 'achievements', 'journey', 'contact'];
       for (const sectionId of [...sections].reverse()) {
         const el = document.getElementById(sectionId);
@@ -35,9 +44,20 @@ export default function Navigation() {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isResumePage]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    if (mobileMenuOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
     <>
@@ -48,24 +68,25 @@ export default function Navigation() {
       >
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
-          <a
-            href="#home"
+          <Link
+            href="/"
             className="group flex items-center gap-2.5 text-ink hover:text-kelp transition-colors"
           >
             <div className="w-2.5 h-2.5 rounded-full bg-apricot group-hover:scale-125 transition-transform" />
             <span className="font-semibold tracking-tight text-sm uppercase text-ink">
               ANSH GANDHI
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center space-x-1 lg:space-x-1.5">
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.replace('#', '');
+              const isActive = activeSection === item.sectionId;
               return (
-                <a
+                <Link
                   key={item.name}
                   href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-all ${
                     isActive
                       ? 'bg-ink text-butter shadow-sm'
@@ -73,23 +94,23 @@ export default function Navigation() {
                   }`}
                 >
                   {item.name}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           {/* CTA & Mobile Hamburger */}
-          <div className="flex items-center gap-3">
-            <a
-              href="#contact"
+          <div className="flex items-center gap-2.5">
+            <Link
+              href={isResumePage ? '/#ventures' : '/resume'}
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-butter hover:bg-kelp text-[12px] font-medium uppercase tracking-wider rounded-full transition-all duration-200 group shadow-sm hover:shadow"
             >
-              <span>LET&apos;S CONNECT</span>
+              <span>{isResumePage ? 'ALL PROJECTS' : 'LIVE RESUME'}</span>
               <Icon
                 icon="solar:arrow-right-up-linear"
                 className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
               />
-            </a>
+            </Link>
 
             {/* Mobile menu toggle */}
             <button
@@ -113,6 +134,7 @@ export default function Navigation() {
         <div
           role="dialog"
           aria-modal="true"
+          aria-label="Mobile navigation"
           className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-md md:hidden pt-24 px-6 pb-12 flex flex-col justify-between"
           onClick={() => setMobileMenuOpen(false)}
         >
@@ -124,9 +146,9 @@ export default function Navigation() {
               <span className="text-xs uppercase tracking-widest text-ink/50 font-mono">Navigation</span>
               <span className="text-xs font-medium text-apricot">Ansh Gandhi</span>
             </div>
-            <nav className="flex flex-col space-y-2">
+            <nav aria-label="Mobile navigation links" className="flex flex-col space-y-2">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.name}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
@@ -134,18 +156,18 @@ export default function Navigation() {
                 >
                   <span>{item.name}</span>
                   <Icon icon="solar:arrow-right-linear" className="w-4 h-4 text-ink/40" />
-                </a>
+                </Link>
               ))}
             </nav>
             <div className="pt-2 border-t border-ink/10">
-              <a
-                href="#contact"
+              <Link
+                href="/resume"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full py-3 bg-ink text-butter flex items-center justify-center gap-2 rounded-xl text-xs uppercase tracking-wider font-medium hover:bg-kelp transition-colors"
               >
-                <span>LET&apos;S CONNECT</span>
+                <span>OPEN LIVE RESUME</span>
                 <Icon icon="solar:arrow-right-up-linear" className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </div>
 

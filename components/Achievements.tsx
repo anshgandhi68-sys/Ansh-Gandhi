@@ -173,7 +173,7 @@ export default function Achievements() {
 
               <div className="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between text-[11px] font-mono text-ink/60">
                 <span>Role: {item.roleOrHonor}</span>
-                <span className="text-kelp font-medium">Verified Project</span>
+                <span className="text-kelp font-medium">Verified Milestone</span>
               </div>
             </div>
           ))}

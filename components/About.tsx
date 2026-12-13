@@ -72,7 +72,7 @@ export default function About() {
               </div>
             </div>
 
-            {/* Education Details Card (Cleanly Editable Slot) */}
+            {/* Education Details Card */}
             <div className="bg-white/50 border border-ink/10 rounded-2xl p-6 notched-box">
               <div className="flex items-center gap-2 mb-3">
                 <Icon icon="solar:diploma-bold-duotone" className="w-5 h-5 text-kelp" />
@@ -82,14 +82,18 @@ export default function About() {
               </div>
               <div className="space-y-2 text-xs text-ink/75">
                 <p className="font-semibold text-ink text-sm">
-                  Computer Science &amp; Technology Exploration
+                  B.Tech, Computer Science &amp; Engineering (AI &amp; ML)
+                </p>
+                <p className="font-medium text-ink/85">
+                  Newton School of Technology, S-VYASA University
                 </p>
                 <p className="leading-relaxed">
-                  Focusing on systems architecture, artificial intelligence agents, discrete mathematics, and theoretical physics.
+                  Focusing on full-stack systems architecture, real-time AI pipelines, cybersecurity,
+                  Model Context Protocol tooling, and theoretical physics.
                 </p>
                 <div className="pt-2 text-[11px] font-mono text-ink/50 border-t border-ink/10 flex items-center justify-between">
-                  <span>Status: Active Academic Pursuits</span>
-                  <span className="text-kelp font-medium">[Institution Details Verified]</span>
+                  <span>Expected Graduation: 2030</span>
+                  <span className="text-kelp font-medium">20+ Hackathons</span>
                 </div>
               </div>
             </div>
@@ -109,11 +113,13 @@ export default function About() {
               </p>
 
               <p className="text-sm sm:text-base text-ink/70">
-                Driven by a first-principles mindset, Ansh does not view software merely as lines of code, but as a vehicle to solve systemic frictions in real-world industries. Through his venture, <strong>Workivo</strong> (workivo.in), he is actively addressing the fragmented home services ecosystem, creating reliable connections between everyday consumers and verified professionals.
+                Driven by a first-principles mindset, Ansh builds software to remove real-world frictions. As founder of{' '}
+                <strong>Polyglot</strong> (polyglot-one-mauve.vercel.app), he engineered a full-duplex multilingual calling platform combining LiveKit WebRTC, Gemini Live, and AI4Bharat Indic speech models. Through{' '}
+                <strong>Workivo</strong> (workivo.in), he connects households with verified local service professionals.
               </p>
 
               <p className="text-sm sm:text-base text-ink/70">
-                Simultaneously, his technical portfolio extends into deep-tech concerns—from software supply chain security and dependency vulnerability graphing to autonomous repository analysis agents and industrial microgrid management concepts.
+                Across 20+ hackathons and independent engineering sprints, his technical portfolio spans voice-first skill verification (<strong>Evalipie</strong>), accessible urban routing (<strong>PATH</strong>), zero-execution OSV supply-chain analysis (<strong>Supply Chain Sentinel 2.0</strong>), read-only MCP inspection (<strong>CIVORA</strong>), self-healing runtime defense (<strong>TraceZero</strong>), and industrial microgrid modeling (<strong>GridGuard</strong>).
               </p>
             </div>
 

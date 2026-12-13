@@ -265,6 +265,7 @@ export default function Contact() {
                     className="w-full px-4 py-3 bg-ink/50 border border-butter/20 rounded-xl text-butter text-sm focus:outline-none focus:border-lemon transition-colors"
                   >
                     <option value="Venture & Collaboration">Venture &amp; Collaboration</option>
+                    <option value="Polyglot Discussion">Polyglot Platform Discussion</option>
                     <option value="Workivo Discussion">Workivo Marketplace Discussion</option>
                     <option value="Technology & AI Architecture">Technology &amp; AI Architecture</option>
                     <option value="Research & Theoretical Inquiries">Research &amp; Theoretical Inquiries</option>

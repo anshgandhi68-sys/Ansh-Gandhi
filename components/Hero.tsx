@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import gsap from 'gsap';
 
@@ -228,29 +229,40 @@ export default function Hero() {
                 &ldquo;Building ideas. Exploring possibilities. Creating what&apos;s next.&rdquo;
               </p>
               <p className="text-sm md:text-base text-ink/75 leading-relaxed">
-                An entrepreneur and technology builder working across startups, software and artificial
-                intelligence, with an independent interest in exploring dimensions, time and space.
+                Entrepreneur, B.Tech CSE (AI &amp; ML) student, and technology builder behind{' '}
+                <strong className="font-semibold text-ink">Polyglot</strong> and{' '}
+                <strong className="font-semibold text-ink">Workivo</strong>—shipping real-time AI
+                systems, security tooling, and accessible platforms alongside independent research in
+                dimensions, time, and space.
               </p>
             </div>
 
             {/* Action CTAs */}
-            <div ref={ctaRef} className="pt-2 flex flex-wrap items-center gap-4">
+            <div ref={ctaRef} className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
               <a
                 href="#ventures"
                 className="inline-flex items-center gap-2 px-6 py-3.5 bg-ink text-butter hover:bg-kelp rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg group"
               >
-                <span>EXPLORE MY WORK</span>
+                <span>EXPLORE ALL PROJECTS</span>
                 <Icon
                   icon="solar:arrow-right-up-linear"
                   className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                 />
               </a>
 
+              <Link
+                href="/resume"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/80 border border-ink/25 text-ink hover:bg-ink hover:text-butter rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-xs"
+              >
+                <Icon icon="solar:document-text-bold-duotone" className="w-4 h-4 text-kelp" />
+                <span>LIVE RESUME</span>
+              </Link>
+
               <a
                 href="#about"
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-ink/25 text-ink hover:bg-ink/[0.05] rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300"
+                className="inline-flex items-center gap-2 px-5 py-3.5 border border-ink/20 text-ink/85 hover:bg-ink/[0.05] rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300"
               >
-                <span>GET TO KNOW ME</span>
+                <span>ABOUT ME</span>
                 <Icon icon="solar:arrow-down-linear" className="w-4 h-4" />
               </a>
             </div>
@@ -302,39 +314,57 @@ export default function Hero() {
 
               {/* Bottom Footer Bar */}
               <div className="border-t border-ink/10 pt-2 flex items-center justify-between text-[11px] text-ink/70 z-10 font-medium">
-                <span className="text-ink font-semibold">FOUNDER &middot; WORKIVO</span>
-                <span className="text-ink/50 uppercase tracking-wider text-[10px]">ORIGINAL ARCHIVE</span>
+                <span className="text-ink font-semibold">POLYGLOT &middot; WORKIVO</span>
+                <span className="text-ink/50 uppercase tracking-wider text-[10px]">FOUNDER &amp; BUILDER</span>
               </div>
             </div>
 
             {/* Layer 6: Floating Tiles (Positioned to orbit smoothly without overlapping the portrait) */}
             
-            {/* Tile 1: Founder Workivo (Top Left Orbit) */}
+            {/* Tile 1: Flagship Ventures (Top Left Orbit) */}
             <div
               ref={tile1Ref}
-              className="absolute -top-6 -left-4 sm:-top-8 sm:-left-10 lg:-left-20 z-30 bg-white/95 border border-ink/15 shadow-xl px-4 py-2.5 rounded-2xl backdrop-blur-md max-w-[165px] notched-box"
+              className="absolute -top-6 -left-4 sm:-top-8 sm:-left-10 lg:-left-20 z-30 bg-white/95 border border-ink/15 shadow-xl px-4 py-2.5 rounded-2xl backdrop-blur-md max-w-[195px] notched-box"
             >
               <div className="flex items-center gap-1.5">
                 <div className="w-2 h-2 rounded-full bg-apricot" />
                 <span className="text-[10px] uppercase tracking-widest text-ink/60 font-semibold">
-                  FOUNDER
+                  LIVE VENTURES
                 </span>
               </div>
-              <p className="text-xs font-semibold text-ink mt-0.5">WORKIVO</p>
-              <p className="text-[10px] text-ink/60 truncate">workivo.in &middot; Active</p>
+              <div className="mt-1 flex flex-col gap-0.5">
+                <a
+                  href="https://polyglot-one-mauve.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-ink hover:text-kelp inline-flex items-center gap-1"
+                >
+                  <span>POLYGLOT</span>
+                  <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 text-kelp" />
+                </a>
+                <a
+                  href="https://workivo.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-medium text-ink/75 hover:text-kelp inline-flex items-center gap-1"
+                >
+                  <span>WORKIVO.IN</span>
+                  <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 text-apricot" />
+                </a>
+              </div>
             </div>
 
-            {/* Tile 2: 5 Featured Builds (Bottom Left Orbit) */}
+            {/* Tile 2: 12 Shipped Builds (Bottom Left Orbit) */}
             <div
               ref={tile2Ref}
-              className="absolute -bottom-6 -left-4 sm:-bottom-8 sm:-left-10 lg:-left-20 z-30 bg-white/95 border border-ink/15 shadow-xl px-4 py-2.5 rounded-2xl backdrop-blur-md max-w-[170px] notched-box"
+              className="absolute -bottom-6 -left-4 sm:-bottom-8 sm:-left-10 lg:-left-20 z-30 bg-white/95 border border-ink/15 shadow-xl px-4 py-2.5 rounded-2xl backdrop-blur-md max-w-[175px] notched-box"
             >
               <div className="flex items-center gap-1.5 text-kelp text-[11px]">
                 <Icon icon="solar:code-square-bold" className="w-3.5 h-3.5 text-kelp" />
-                <span className="font-semibold text-[10px] uppercase tracking-wider">5 BUILDS</span>
+                <span className="font-semibold text-[10px] uppercase tracking-wider">12+ SYSTEMS</span>
               </div>
               <p className="text-[11px] font-semibold text-ink mt-0.5">Tech &amp; Ventures</p>
-              <p className="text-[10px] text-ink/60">AI &middot; Security &middot; Microgrid</p>
+              <p className="text-[10px] text-ink/60">AI &middot; MCP &middot; Security &middot; WebRTC</p>
             </div>
 
             {/* Tile 3: Exploration (Right Orbit) */}
@@ -361,31 +391,51 @@ export default function Hero() {
           {/* Card 1 */}
           <div className="bg-white/60 border border-ink/10 p-5 rounded-2xl shadow-xs notched-box transition-all hover:border-ink/25">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-ink/50">Venture Pillar</span>
+              <span className="text-[11px] font-mono uppercase tracking-widest text-ink/50">Venture Pillars</span>
               <span className="w-2 h-2 rounded-full bg-apricot" />
             </div>
             <div className="mt-3">
               <p className="text-3xl font-medium tracking-tight text-ink font-sans">
-                Workivo
+                Polyglot &amp; Workivo
               </p>
               <p className="text-xs text-ink/70 mt-1">
-                Founder of home-services marketplace connecting customers with verified professionals.
+                Real-time multilingual WebRTC calling and verified local home-services marketplace.
               </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a
+                  href="https://polyglot-one-mauve.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ink text-butter hover:bg-kelp text-[11px] font-mono transition-colors"
+                >
+                  <span>Polyglot</span>
+                  <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3" />
+                </a>
+                <a
+                  href="https://workivo.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-ink/20 bg-white hover:border-ink text-ink text-[11px] font-mono transition-colors"
+                >
+                  <span>workivo.in</span>
+                  <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3" />
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Card 2 */}
           <div className="bg-white/60 border border-ink/10 p-5 rounded-2xl shadow-xs notched-box transition-all hover:border-ink/25">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-ink/50">Tech Systems</span>
+              <span className="text-[11px] font-mono uppercase tracking-widest text-ink/50">Shipped Portfolio</span>
               <span className="w-2 h-2 rounded-full bg-kelp" />
             </div>
             <div className="mt-3">
               <p className="text-3xl font-medium tracking-tight text-ink font-sans">
-                5 Platforms
+                12+ Live Systems
               </p>
               <p className="text-xs text-ink/70 mt-1">
-                Full-stack engineering across DevSecOps, AI agents, diagnostics, and energy concepts.
+                Full-stack builds across AI agents, MCP, DevSecOps, accessible routing, and CleanTech.
               </p>
             </div>
           </div>

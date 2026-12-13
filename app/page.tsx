@@ -13,39 +13,41 @@ import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative overflow-x-hidden">
+    <div className="min-h-screen relative overflow-x-hidden">
       {/* Floating Glass Navigation */}
       <Navigation />
 
-      {/* Hero: Layered Cinematic Intro with Orbital Ring & Floating Tiles */}
-      <Hero />
+      <main id="main-content" tabIndex={-1}>
+        {/* Hero: Layered Cinematic Intro with Orbital Ring & Floating Tiles */}
+        <Hero />
 
-      {/* About: Split-Screen Editorial Narrative */}
-      <About />
+        {/* About: Split-Screen Editorial Narrative */}
+        <About />
 
-      {/* Ventures: Interactive Project Showcase (flex:1 to flex:4 expanding) */}
-      <Ventures />
+        {/* Ventures: Interactive Project Showcase & Full Directory */}
+        <Ventures />
 
-      {/* Research: Independent Theoretical Exploration of Dimensions, Time & Space */}
-      <Research />
+        {/* Research: Independent Theoretical Exploration of Dimensions, Time & Space */}
+        <Research />
 
-      {/* Achievements: Verified Milestones & Chessboard-Themed Strategic Card */}
-      <Achievements />
+        {/* Achievements: Verified Milestones & Chessboard-Themed Strategic Card */}
+        <Achievements />
 
-      {/* Journey: 4-Panel Expanding Accordion with 3.5s Auto-Advance */}
-      <Journey />
+        {/* Journey: 4-Panel Expanding Accordion with 3.5s Auto-Advance */}
+        <Journey />
 
-      {/* Build With Purpose: Personal Operating Philosophy */}
-      <Philosophy />
+        {/* Build With Purpose: Personal Operating Philosophy */}
+        <Philosophy />
 
-      {/* Selected Interests: 5-Concept Interactive Gallery */}
-      <Interests />
+        {/* Selected Interests: 5-Concept Interactive Gallery */}
+        <Interests />
 
-      {/* Contact: Direct Relays & Verified Digital Profiles */}
-      <Contact />
+        {/* Contact: Direct Relays & Verified Digital Profiles */}
+        <Contact />
+      </main>
 
       {/* Footer: Large Typography & Identity Anchor */}
       <Footer />
-    </main>
+    </div>
   );
 }

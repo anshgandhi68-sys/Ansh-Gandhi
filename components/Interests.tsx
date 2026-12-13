@@ -45,6 +45,13 @@ export default function Interests() {
                 key={item.id}
                 onMouseEnter={() => setHoveredIndex(idx)}
                 onFocus={() => setHoveredIndex(idx)}
+                onClick={() => setHoveredIndex(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setHoveredIndex(idx);
+                  }
+                }}
                 tabIndex={0}
                 role="button"
                 aria-expanded={isHovered}

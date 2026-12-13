@@ -5,27 +5,26 @@ import StructuredData from '@/components/StructuredData';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ansh-gandhi.vercel.app'),
-  title: 'Ansh Gandhi — Founder · Technology Builder · Independent Researcher',
+  title: 'Ansh Gandhi — Founder · Polyglot & Workivo · Technology Builder & Researcher',
   description:
-    'The official digital identity platform of Ansh Gandhi. Founder of Workivo, technology builder, and independent researcher exploring startups, AI systems, software supply chain security, and theoretical physics.',
+    'Official digital identity platform and live project directory of Ansh Gandhi. Founder of Polyglot and Workivo, B.Tech CSE (AI & ML) builder across real-time AI, cybersecurity, MCP agents, accessible mobility, and theoretical physics.',
   keywords: [
     'Who is Ansh Gandhi',
-    'Who is Ansh A Gandhi',
     'Ansh Gandhi',
     'Ansh A Gandhi',
-    'Ansh Gandhi Founder',
-    'Ansh A Gandhi Founder',
+    'Ansh Gandhi Resume',
+    'Ansh Gandhi Polyglot',
     'Ansh Gandhi Workivo',
-    'Ansh A Gandhi Workivo',
-    'Ansh Gandhi Entrepreneur',
-    'Ansh A Gandhi Entrepreneur',
-    'Ansh Gandhi Researcher',
-    'Ansh A Gandhi Researcher',
-    'Workivo Founder',
+    'Polyglot Call',
     'Workivo',
-    'Technology Builder',
-    'Chess Champion',
-    'Dimensions Time Space Research'
+    'Evalipie',
+    'Supply Chain Sentinel',
+    'CIVORA MCP',
+    'PATH Journey Continuity Engine',
+    'GridGuard',
+    'TraceZero',
+    'Newton School of Technology',
+    'Beyond Three Spatial Dimensions'
   ],
   authors: [{ name: 'Ansh Gandhi', url: 'https://ansh-gandhi.vercel.app' }],
   creator: 'Ansh Gandhi',
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
     url: 'https://ansh-gandhi.vercel.app',
     title: 'Ansh Gandhi — Founder · Technology Builder · Independent Researcher',
     description:
-      'Official digital identity platform of Ansh Gandhi. Ideas into ventures. Curiosity beyond boundaries.',
+      'Official portfolio & live project directory of Ansh Gandhi — Founder of Polyglot and Workivo, shipping full-stack AI, security, and systems products.',
     siteName: 'Ansh Gandhi Official Website',
     images: [
       {
@@ -54,7 +53,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Ansh Gandhi — Founder · Technology Builder · Independent Researcher',
     description:
-      'Official digital identity platform of Ansh Gandhi. Ideas into ventures. Curiosity beyond boundaries.',
+      'Official portfolio & live project directory of Ansh Gandhi — Polyglot, Workivo, Evalipie, PATH, Supply Chain Sentinel 2.0, CIVORA, GridGuard & TraceZero.',
     images: ['https://ansh-gandhi.vercel.app/images/ansh-gandhi.jpg'],
   },
   robots: {
@@ -96,9 +95,17 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-butter text-ink antialiased selection:bg-selection selection:text-ink font-sans font-normal relative min-h-screen">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink focus:text-butter focus:text-xs focus:font-semibold"
+        >
+          Skip to main content
+        </a>
         <StructuredData />
         {/* Fixed Frame Inset 16px with Vertical Guide Lines */}
-        <FrameGuide />
+        <div className="print:hidden">
+          <FrameGuide />
+        </div>
         <div className="relative z-10">{children}</div>
       </body>
     </html>

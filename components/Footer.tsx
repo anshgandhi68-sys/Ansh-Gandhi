@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { socialLinks } from '@/data/social-links';
 
@@ -12,7 +13,6 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-butter pt-20 pb-12 relative overflow-hidden border-t border-ink/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Top Row: Brand & Back to Top */}
         <div className="flex flex-col md:flex-row md:items-center justify-between pb-12 border-b border-butter/10 gap-6">
           <div className="space-y-2">
@@ -43,25 +43,25 @@ export default function Footer() {
             ANSH GANDHI.
           </h2>
           <p className="mt-4 text-xs sm:text-sm font-mono tracking-widest uppercase text-butter/60">
-            Founder &middot; Technology Builder &middot; Independent Researcher
+            Founder (Polyglot &middot; Workivo) &middot; Technology Builder &middot; Independent Researcher
           </p>
         </div>
 
         {/* Links & Attribution Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-8 border-t border-butter/10 items-center">
-          
           {/* Quick Navigation Links (6 cols) */}
-          <div className="md:col-span-6 flex flex-wrap gap-4 sm:gap-6 text-xs text-butter/80">
-            <a href="#about" className="hover:text-lemon transition-colors">About</a>
-            <a href="#ventures" className="hover:text-lemon transition-colors">Ventures</a>
-            <a href="#research" className="hover:text-lemon transition-colors">Research</a>
-            <a href="#achievements" className="hover:text-lemon transition-colors">Achievements</a>
-            <a href="#journey" className="hover:text-lemon transition-colors">Journey</a>
-            <a href="#contact" className="hover:text-lemon transition-colors">Contact</a>
+          <div className="md:col-span-6 flex flex-wrap gap-4 sm:gap-5 text-xs text-butter/80">
+            <Link href="/#about" className="hover:text-lemon transition-colors">About</Link>
+            <Link href="/#ventures" className="hover:text-lemon transition-colors">Projects</Link>
+            <Link href="/#research" className="hover:text-lemon transition-colors">Research</Link>
+            <Link href="/#achievements" className="hover:text-lemon transition-colors">Milestones</Link>
+            <Link href="/#journey" className="hover:text-lemon transition-colors">Journey</Link>
+            <Link href="/resume" className="text-lemon font-medium hover:underline transition-colors">Resume</Link>
+            <Link href="/#contact" className="hover:text-lemon transition-colors">Contact</Link>
           </div>
 
-          {/* Social Profiles (6 cols) */}
-          <div className="md:col-span-6 flex flex-wrap md:justify-end gap-3">
+          {/* Social Profiles & Live Products (6 cols) */}
+          <div className="md:col-span-6 flex flex-wrap md:justify-end gap-2.5">
             {socialLinks.map((s) => (
               <a
                 key={s.name}
@@ -75,7 +75,6 @@ export default function Footer() {
               </a>
             ))}
           </div>
-
         </div>
 
         {/* Copyright & Brand Motto */}
@@ -87,10 +86,9 @@ export default function Footer() {
             &ldquo;Think beyond limits. Build what&apos;s next.&rdquo;
           </p>
           <p>
-            Vercel Deployment Ready &middot; Verified Digital Identity
+            Next.js &amp; Vercel &middot; Verified Digital Identity
           </p>
         </div>
-
       </div>
     </footer>
   );

@@ -87,6 +87,14 @@ export default function Journey() {
                   setActiveIndex(idx);
                 }}
                 onBlur={() => setIsPaused(false)}
+                onClick={() => setActiveIndex(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setIsPaused(true);
+                    setActiveIndex(idx);
+                  }
+                }}
                 tabIndex={0}
                 role="button"
                 aria-expanded={isActive}

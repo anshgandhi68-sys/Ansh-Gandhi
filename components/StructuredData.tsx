@@ -1,4 +1,5 @@
 import React from 'react';
+import { projects } from '@/data/projects';
 
 export default function StructuredData() {
   const connectedGraph = {
@@ -9,7 +10,8 @@ export default function StructuredData() {
         '@id': 'https://ansh-gandhi.vercel.app/#profilepage',
         url: 'https://ansh-gandhi.vercel.app',
         name: 'Ansh Gandhi — Official Digital Identity Platform',
-        description: 'Official digital identity platform and profile of Ansh Gandhi — Founder, Technology Builder, and Independent Researcher.',
+        description:
+          'Official digital identity platform and profile of Ansh Gandhi — Founder of Polyglot and Workivo, Technology Builder, and Independent Researcher.',
         isPartOf: {
           '@id': 'https://ansh-gandhi.vercel.app/#website'
         },
@@ -23,7 +25,8 @@ export default function StructuredData() {
         url: 'https://ansh-gandhi.vercel.app',
         name: 'Ansh Gandhi Official Website',
         alternateName: 'Ansh Gandhi Digital Identity',
-        description: 'Official personal digital identity platform of Ansh Gandhi — Founder, Technology Builder, and Independent Researcher.',
+        description:
+          'Official personal digital identity platform and live project directory of Ansh Gandhi — Founder, Technology Builder, and Independent Researcher.',
         publisher: {
           '@id': 'https://ansh-gandhi.vercel.app/#person'
         }
@@ -32,32 +35,49 @@ export default function StructuredData() {
         '@type': 'Person',
         '@id': 'https://ansh-gandhi.vercel.app/#person',
         name: 'Ansh Gandhi',
-        alternateName: ['Ansh A Gandhi', 'Ansh A. Gandhi'],
+        alternateName: ['Ansh A Gandhi', 'Ansh A. Gandhi', 'Ansh Ankitbhai Gandhi'],
         url: 'https://ansh-gandhi.vercel.app',
         image: 'https://ansh-gandhi.vercel.app/images/ansh-gandhi.jpg',
-        jobTitle: [
-          'Founder',
-          'Technology Builder',
-          'Independent Researcher'
-        ],
-        description: 'Ansh Gandhi is an entrepreneur, founder of Workivo, technology builder, and independent researcher exploring software systems, artificial intelligence, and multidimensional theoretical physics.',
+        jobTitle: ['Founder', 'Technology Builder', 'Independent Researcher'],
+        affiliation: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Newton School of Technology, S-VYASA University'
+        },
+        description:
+          'Ansh Gandhi is an entrepreneur, B.Tech CSE (AI & ML) student, founder of Polyglot and Workivo, and independent researcher exploring applied AI, software supply-chain security, accessible mobility, and higher-dimensional spacetime.',
         sameAs: [
           'https://www.linkedin.com/in/ansh-a-gandhi-76257b420/',
           'https://www.instagram.com/anshhgandhii_/',
-          'https://github.com/anshgandhi68-sys'
+          'https://github.com/anshgandhi68-sys',
+          'https://polyglot-one-mauve.vercel.app',
+          'https://workivo.in',
+          'https://www.evalipie.in'
         ],
         knowsAbout: [
           'Entrepreneurship',
+          'Real-Time Multilingual WebRTC & Speech AI',
           'Software Architecture',
           'Artificial Intelligence',
+          'Model Context Protocol (MCP)',
           'Software Supply Chain Security',
           'Autonomous Agents',
+          'Accessible Pedestrian Routing',
           'CleanTech Microgrids',
           'Competitive Chess Strategy',
           'Theoretical Physics',
-          'Higher Dimensions',
-          'Thermodynamic Arrow of Time'
+          'Higher Dimensions'
         ]
+      },
+      {
+        '@type': 'Organization',
+        '@id': 'https://polyglot-one-mauve.vercel.app/#organization',
+        name: 'Polyglot',
+        url: 'https://polyglot-one-mauve.vercel.app',
+        description:
+          'Real-time full-duplex multilingual voice and video calling platform with live speech translation and captions.',
+        founder: {
+          '@id': 'https://ansh-gandhi.vercel.app/#person'
+        }
       },
       {
         '@type': 'Organization',
@@ -72,60 +92,18 @@ export default function StructuredData() {
       {
         '@type': 'ItemList',
         '@id': 'https://ansh-gandhi.vercel.app/#projects',
-        name: 'Featured Projects & Ventures by Ansh Gandhi',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            item: {
-              '@type': 'SoftwareApplication',
-              name: 'Workivo',
-              applicationCategory: 'BusinessApplication',
-              url: 'https://workivo.in',
-              description: 'A home-services marketplace connecting customers with verified professionals.'
-            }
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            item: {
-              '@type': 'SoftwareApplication',
-              name: 'Supply Chain Sentinel 2.0',
-              applicationCategory: 'SecurityApplication',
-              description: 'Software supply-chain security platform focused on dependency intelligence and vulnerability analysis.'
-            }
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            item: {
-              '@type': 'SoftwareApplication',
-              name: 'Evalipie',
-              applicationCategory: 'DeveloperApplication',
-              description: 'AI-assisted software and project evaluation platform for testing technical claims.'
-            }
-          },
-          {
-            '@type': 'ListItem',
-            position: 4,
-            item: {
-              '@type': 'SoftwareApplication',
-              name: 'GridGuard',
-              applicationCategory: 'EnergyApplication',
-              description: 'Microgrid operations and energy management concept for commercial facilities.'
-            }
-          },
-          {
-            '@type': 'ListItem',
-            position: 5,
-            item: {
-              '@type': 'SoftwareApplication',
-              name: 'Civora',
-              applicationCategory: 'DeveloperApplication',
-              description: 'AI software engineering agent concept involving repository intelligence and diagnostics.'
-            }
+        name: 'Projects & Live Platforms by Ansh Gandhi',
+        itemListElement: projects.map((proj, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: proj.title,
+            applicationCategory: proj.category,
+            ...(proj.websiteUrl ? { url: proj.websiteUrl } : {}),
+            description: proj.description
           }
-        ]
+        }))
       },
       {
         '@type': 'FAQPage',
@@ -136,23 +114,15 @@ export default function StructuredData() {
             name: 'Who is Ansh Gandhi?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Ansh Gandhi (also known as Ansh A Gandhi) is an entrepreneur, technology builder, and independent researcher. He is the founder of Workivo (workivo.in), an integrated home-services marketplace connecting customers with verified professionals, and conducts research across software systems, artificial intelligence, and theoretical physics.'
+              text: 'Ansh Gandhi (also known as Ansh A Gandhi) is a B.Tech CSE (AI & ML) student at Newton School of Technology, S-VYASA University, entrepreneur, technology builder, and independent researcher. He is the founder of Polyglot (polyglot-one-mauve.vercel.app) and Workivo (workivo.in).'
             }
           },
           {
             '@type': 'Question',
-            name: 'Who is Ansh A Gandhi?',
+            name: 'What projects and websites has Ansh Gandhi built?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Ansh Gandhi (Ansh A Gandhi) is the founder of Workivo and a technology builder specializing in full-stack architecture, software supply-chain security, and autonomous AI agents. He is also a competitive tournament chess player applying strategic disciplines to technology ventures.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What companies and ventures has Ansh Gandhi founded?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Ansh Gandhi founded Workivo (workivo.in), an active digital venture addressing fragmentation in the domestic and commercial services sector. His other technology systems include Supply Chain Sentinel 2.0, Evalipie, GridGuard, and Civora.'
+              text: 'Ansh Gandhi has built and deployed Polyglot, Workivo, Evalipie.in, Evalipie Market, PATH (Journey Continuity Engine), Supply Chain Sentinel 2.0, CIVORA (Engineering MCP Server), GridGuard, TraceZero, LLM Playground, Workivo UPI Gateway, and Digital Detective Systems Labs.'
             }
           }
         ]

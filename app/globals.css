@@ -68,6 +68,16 @@
     font-weight: 500;
     font-size: 13px;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #2F6B4F;
+    outline-offset: 3px;
+  }
 }
 
 /* Custom corner notches utility */
@@ -171,5 +181,21 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+  }
+
+  .notched-box::before,
+  .notched-box::after,
+  .notched-box-full::before,
+  .notched-box-full::after {
+    display: none !important;
   }
 }
