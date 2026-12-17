@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import { socialLinks, contactDetails } from '@/data/social-links';
+import { smoothScrollTo } from './SmoothScroll';
 
 const columns = [
   {
@@ -88,7 +89,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} Ansh Gandhi. Designed &amp; built by hand.</p>
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => smoothScrollTo(0)}
             className="inline-flex items-center gap-1.5 text-[12px] font-normal hover:text-cream transition-colors"
           >
             Back to top <Icon icon="solar:arrow-up-linear" className="w-3.5 h-3.5" />

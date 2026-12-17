@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 
@@ -42,6 +42,108 @@ const stats = [
   { value: '2', label: 'Ventures founded' },
 ];
 
+/** Cut-out portrait: rises in, floats, follows the cursor, and catches the lamp light. */
+function HeroPortrait() {
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const haloRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tilt = tiltRef.current;
+    const halo = haloRef.current;
+    if (!tilt || !halo) return;
+
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      tx = e.clientX / window.innerWidth - 0.5;
+      ty = e.clientY / window.innerHeight - 0.5;
+    };
+    const loop = () => {
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+      // Scroll drift only where the portrait sits beside the copy; on phones it would slide off the section.
+      const scroll = window.innerWidth >= 1024 ? Math.min(window.scrollY, window.innerHeight) : 0;
+      tilt.style.transform = `translate3d(${cx * -22}px, ${cy * -14 + scroll * 0.14}px, 0) rotateY(${cx * 9}deg) rotateX(${cy * -6}deg)`;
+      halo.style.transform = `translate3d(${cx * 30}px, ${cy * 20 + scroll * 0.06}px, 0)`;
+      raf = requestAnimationFrame(loop);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    raf = requestAnimationFrame(loop);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div className="relative mx-auto w-full max-w-[520px] aspect-[1008/1024] [perspective:1200px]">
+      {/* Lamp-lit halo + slow ring behind the head */}
+      <div ref={haloRef} aria-hidden="true" className="absolute inset-0 will-change-transform">
+        <div
+          className="absolute left-1/2 top-[38%] w-[78%] aspect-square rounded-full halo-breathe"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,196,120,0.38) 0%, rgba(255,170,90,0.14) 38%, transparent 68%)',
+          }}
+        />
+        <div className="absolute left-1/2 top-[38%] w-[70%] aspect-square -translate-x-1/2 -translate-y-1/2">
+        <div
+          className="w-full h-full rounded-full animate-[spin-slow_40s_linear_infinite] opacity-70"
+          style={{
+            background:
+              'conic-gradient(from 0deg, transparent 0deg, rgba(255,213,154,0.55) 40deg, transparent 110deg, transparent 200deg, rgba(255,213,154,0.25) 250deg, transparent 320deg)',
+            WebkitMask: 'radial-gradient(circle, transparent 68.5%, #000 69%, #000 70%, transparent 70.5%)',
+            mask: 'radial-gradient(circle, transparent 68.5%, #000 69%, #000 70%, transparent 70.5%)',
+          }}
+        />
+        </div>
+      </div>
+
+      {/* Floor glow + contact shadow */}
+      <div aria-hidden="true" className="absolute left-1/2 -translate-x-1/2 bottom-[-4%] w-[90%] h-[12%] rounded-[50%] bg-amber/[0.10] blur-2xl" />
+
+      <div className="portrait-in absolute inset-0">
+        <div ref={tiltRef} className="absolute inset-0 will-change-transform [transform-style:preserve-3d]">
+          <div className="float-y absolute inset-0">
+            <img
+              src="/images/ansh-gandhi-cutout.webp"
+              alt="Ansh Gandhi — Founder, Technology Builder and Independent Researcher"
+              width={1008}
+              height={1024}
+              fetchPriority="high"
+              className="absolute inset-0 w-full h-full object-contain select-none"
+              draggable={false}
+              style={{
+                filter:
+                  'drop-shadow(0 0 1px rgba(255,214,160,0.55)) drop-shadow(-6px -4px 18px rgba(255,190,120,0.18)) drop-shadow(0 30px 40px rgba(0,0,0,0.55))',
+                WebkitMaskImage: 'linear-gradient(to bottom, #000 66%, transparent 96%)',
+                maskImage: 'linear-gradient(to bottom, #000 66%, transparent 96%)',
+              }}
+            />
+            {/* Light sweep that only touches the person */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 overflow-hidden pointer-events-none"
+              style={{
+                WebkitMaskImage: 'url(/images/ansh-gandhi-cutout.webp)',
+                maskImage: 'url(/images/ansh-gandhi-cutout.webp)',
+                WebkitMaskSize: '100% 100%',
+                maskSize: '100% 100%',
+              }}
+            >
+              <div className="light-sweep absolute -inset-y-10 left-0 w-1/3 bg-gradient-to-r from-transparent via-[rgba(255,226,180,0.22)] to-transparent" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Hero() {
   const typed = useTypewriter(PHRASES);
 
@@ -63,18 +165,19 @@ export default function Hero() {
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* Copy */}
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cream/10 bg-cream/[0.03] text-[11.5px] text-ash mb-8">
+          <div className="hero-rise inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cream/10 bg-cream/[0.03] text-[11.5px] text-ash mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-amber" />
             Founder · Technology Builder · Independent Researcher
           </div>
 
-          <h1 className="text-[clamp(48px,8.5vw,124px)] font-medium leading-[0.92] tracking-[-0.055em] text-cream">
+          <h1 style={{ animationDelay: '120ms' }} className="hero-rise text-[clamp(48px,8.5vw,124px)] font-medium leading-[0.92] tracking-[-0.055em] text-cream">
             Hi, I&apos;m Ansh.
             <span className="block text-cream/35">I build</span>
           </h1>
 
           <div
-            className="mt-4 h-[clamp(34px,4.6vw,64px)] flex items-center text-[clamp(22px,3.6vw,48px)] font-semibold tracking-[0.18em] text-amber"
+            style={{ animationDelay: '260ms' }}
+            className="hero-rise mt-4 h-[clamp(34px,4.6vw,64px)] flex items-center text-[clamp(22px,3.6vw,48px)] font-semibold tracking-[0.18em] text-amber"
             aria-live="polite"
           >
             <span className="sr-only">I build real-time AI, ventures, security tools and MCP agents.</span>
@@ -84,7 +187,7 @@ export default function Hero() {
             <span aria-hidden="true" className="caret ml-1 inline-block w-[3px] h-[0.9em] bg-amber" />
           </div>
 
-          <p className="mt-8 max-w-xl text-[15px] sm:text-base leading-relaxed text-ash">
+          <p style={{ animationDelay: '380ms' }} className="hero-rise mt-8 max-w-xl text-[15px] sm:text-base leading-relaxed text-ash">
             Founder of <strong className="font-semibold text-cream">flomera.in</strong>{' '}
             <span className="text-xs text-cream/40">(old name: Polyglot)</span> and{' '}
             <strong className="font-semibold text-cream">Workivo</strong>. B.Tech CSE (AI &amp; ML) builder shipping
@@ -92,7 +195,7 @@ export default function Hero() {
             about dimensions, time and space.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div style={{ animationDelay: '500ms' }} className="hero-rise mt-9 flex flex-wrap items-center gap-3">
             <a
               href="#ventures"
               className="group inline-flex items-center gap-2 pl-5 pr-2 py-2 rounded-full bg-cream text-night text-[13px] font-semibold hover:bg-lamp transition-colors"
@@ -111,7 +214,7 @@ export default function Hero() {
             </Link>
           </div>
 
-          <dl className="mt-14 grid grid-cols-3 max-w-md gap-6 border-t border-cream/10 pt-6">
+          <dl style={{ animationDelay: '640ms' }} className="hero-rise mt-14 grid grid-cols-3 max-w-md gap-6 border-t border-cream/10 pt-6">
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
@@ -124,57 +227,13 @@ export default function Hero() {
 
         {/* Portrait */}
         <div className="lg:col-span-5 relative">
-          <div className="relative mx-auto w-full max-w-[440px] aspect-[4/5]">
-            <div className="absolute inset-0 rounded-[40px] bg-gradient-to-b from-amber/20 via-amber/[0.04] to-transparent blur-2xl" />
-            <div className="relative h-full rounded-[36px] overflow-hidden border border-cream/10 bg-coal">
-              <img
-                src="/images/ansh-gandhi.jpg"
-                alt="Ansh Gandhi — Founder, Technology Builder and Independent Researcher"
-                className="w-full h-full object-cover object-[50%_20%] saturate-[0.85] contrast-[1.05]"
-                style={{
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 62%, transparent 100%)',
-                  maskImage: 'linear-gradient(to bottom, black 62%, transparent 100%)',
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-tr from-night/50 via-transparent to-amber/10 mix-blend-multiply" />
-            </div>
-
-            <a
-              href="https://polyglot-one-mauve.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute -left-4 sm:-left-10 top-[18%] flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-2xl bg-night/85 backdrop-blur border border-cream/10 shadow-2xl hover:border-amber/40 transition-colors"
-            >
-              <span className="w-8 h-8 rounded-xl bg-[#FF6F61]/15 text-[#FF8F84] grid place-items-center">
-                <Icon icon="solar:chat-round-call-bold-duotone" className="w-[18px] h-[18px]" />
-              </span>
-              <span>
-                <span className="block text-[12.5px] font-semibold text-cream leading-tight">flomera.in</span>
-                <span className="block text-[10px] text-ash leading-tight">Old name: Polyglot · Founder</span>
-              </span>
-            </a>
-
-            <a
-              href="https://workivo.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute -right-3 sm:-right-8 bottom-[22%] flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-2xl bg-night/85 backdrop-blur border border-cream/10 shadow-2xl hover:border-amber/40 transition-colors"
-            >
-              <span className="w-8 h-8 rounded-xl bg-amber/15 text-amber grid place-items-center">
-                <Icon icon="solar:shop-bold-duotone" className="w-[18px] h-[18px]" />
-              </span>
-              <span>
-                <span className="block text-[12.5px] font-semibold text-cream leading-tight">workivo.in</span>
-                <span className="block text-[10px] text-ash leading-tight">Home-services marketplace</span>
-              </span>
-            </a>
-          </div>
+          <HeroPortrait />
         </div>
       </div>
 
       <a
         href="#ventures"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-[10.5px] uppercase tracking-[0.25em] text-ash hover:text-cream transition-colors"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-2 text-[10.5px] uppercase tracking-[0.25em] text-ash hover:text-cream transition-colors"
       >
         Scroll
         <span className="w-px h-8 bg-gradient-to-b from-cream/40 to-transparent" />

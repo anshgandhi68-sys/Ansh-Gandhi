@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@iconify/react';
+import { lockScroll } from './SmoothScroll';
 
 const navItems = [
   { name: 'Home', href: '/#home', sectionId: 'home' },
@@ -98,10 +99,9 @@ export default function Navigation() {
   }, [isResumePage]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
+    if (!mobileMenuOpen) return;
+    lockScroll(true);
+    return () => lockScroll(false);
   }, [mobileMenuOpen]);
 
   return (

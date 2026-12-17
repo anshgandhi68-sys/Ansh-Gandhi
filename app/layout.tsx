@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import StructuredData from '@/components/StructuredData';
+import SmoothScroll from '@/components/SmoothScroll';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ansh-gandhi.vercel.app'),
@@ -85,7 +86,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -103,6 +104,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <StructuredData />
+        <SmoothScroll />
         <div className="relative z-10">{children}</div>
       </body>
     </html>

@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '@iconify/react';
 import { projects, Project } from '@/data/projects';
+import { lockScroll } from './SmoothScroll';
 
 const LINK_ICON: Record<string, string> = {
   live: 'solar:global-linear',
@@ -20,26 +21,46 @@ const DETAIL_BLOCKS: { key: keyof Project['details']; label: string; icon: strin
 
 interface ProjectRoomProps {
   project: Project;
+  /** Arrived through a door: the doorway light already did the fade, so skip the room's own. */
+  viaDoor?: boolean;
   onClose: () => void;
   onNavigate: (p: Project) => void;
 }
 
 /** Full-screen "room" behind a door: the project's own page. */
-export default function ProjectRoom({ project, onClose, onNavigate }: ProjectRoomProps) {
+export default function ProjectRoom({ project, viaDoor = false, onClose, onNavigate }: ProjectRoomProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const idx = projects.findIndex((p) => p.id === project.id);
   const prev = projects[(idx - 1 + projects.length) % projects.length];
   const next = projects[(idx + 1) % projects.length];
 
+  const closing = useRef(false);
+
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
+    lockScroll(true);
+    closeRef.current?.focus({ preventScroll: true });
+    return () => lockScroll(false);
   }, []);
+
+  /** Fade + sink the room away, then hand back to the hallway. */
+  const requestClose = useCallback(() => {
+    const el = dialogRef.current;
+    if (closing.current) return;
+    closing.current = true;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onClose();
+      return;
+    }
+    const anim = el.animate(
+      [
+        { opacity: 1, transform: 'none', filter: 'brightness(1)' },
+        { opacity: 0, transform: 'scale(0.97)', filter: 'brightness(0.5)' },
+      ],
+      { duration: 420, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+    );
+    anim.onfinish = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     dialogRef.current?.scrollTo({ top: 0 });
@@ -47,7 +68,7 @@ export default function ProjectRoom({ project, onClose, onNavigate }: ProjectRoo
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') requestClose();
       if (e.key === 'ArrowRight') onNavigate(next);
       if (e.key === 'ArrowLeft') onNavigate(prev);
       if (e.key === 'Tab' && dialogRef.current) {
@@ -66,7 +87,7 @@ export default function ProjectRoom({ project, onClose, onNavigate }: ProjectRoo
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose, onNavigate, next, prev]);
+  }, [requestClose, onNavigate, next, prev]);
 
   const links =
     project.links ??
@@ -81,9 +102,12 @@ export default function ProjectRoom({ project, onClose, onNavigate }: ProjectRoo
       role="dialog"
       aria-modal="true"
       aria-labelledby="room-title"
-      className="fixed inset-0 z-[70] overflow-y-auto bg-night animate-[room-in_0.7s_cubic-bezier(0.22,1,0.36,1)]"
+      data-lenis-prevent
+      className={`fixed inset-0 z-[70] overflow-y-auto overscroll-contain bg-night ${
+        viaDoor ? '' : 'animate-[room-in_0.9s_cubic-bezier(0.22,1,0.36,1)]'
+      }`}
     >
-      <style>{`@keyframes room-in { from { opacity: 0; transform: scale(1.06); filter: brightness(2.2) saturate(0.6); } to { opacity: 1; transform: none; filter: none; } }`}</style>
+      <style>{`@keyframes room-in { from { opacity: 0; transform: scale(1.04); filter: brightness(1.8) saturate(0.7); } to { opacity: 1; transform: none; filter: none; } }`}</style>
 
       {/* Warm light spilling in from the door you just walked through */}
       <div
@@ -100,7 +124,7 @@ export default function ProjectRoom({ project, onClose, onNavigate }: ProjectRoo
           <button
             ref={closeRef}
             type="button"
-            onClick={onClose}
+            onClick={requestClose}
             className="inline-flex items-center gap-2 pl-2 pr-4 py-1.5 rounded-full border border-cream/15 text-[12.5px] text-cream hover:bg-cream/[0.06] transition-colors"
           >
             <span className="w-6 h-6 rounded-full bg-cream text-night grid place-items-center">
@@ -114,7 +138,7 @@ export default function ProjectRoom({ project, onClose, onNavigate }: ProjectRoo
         </div>
       </div>
 
-      <article className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-24">
+      <article key={project.id} className="room-stagger relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-24">
         <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-ash">
           <span className="px-2.5 py-1 rounded-full border border-cream/10">{project.category}</span>
           <span className="px-2.5 py-1 rounded-full border border-cream/10">{project.role}</span>
@@ -123,9 +147,28 @@ export default function ProjectRoom({ project, onClose, onNavigate }: ProjectRoo
 
         <h2
           id="room-title"
+          aria-label={project.title}
           className="mt-8 text-[clamp(44px,9vw,128px)] font-medium leading-[0.9] tracking-[-0.055em] text-cream break-words"
         >
-          {project.title}
+          {project.title.split(' ').map((word, wi, words) => {
+            const before = words.slice(0, wi).join('').length;
+            return (
+              <React.Fragment key={wi}>
+                <span aria-hidden="true" className="inline-block overflow-hidden align-top pb-[0.06em] -mb-[0.06em]">
+                  {[...word].map((ch, ci) => (
+                    <span
+                      key={ci}
+                      className="room-letter"
+                      style={{ animationDelay: `${0.12 + (before + ci) * 0.035}s` }}
+                    >
+                      {ch}
+                    </span>
+                  ))}
+                </span>
+                {wi < words.length - 1 && ' '}
+              </React.Fragment>
+            );
+          })}
         </h2>
         {project.oldName && <p className="mt-3 text-sm text-cream/45">Old name: {project.oldName}</p>}
         <p className="mt-6 text-xl sm:text-2xl tracking-tight text-cream/60 max-w-3xl">{project.tagline}</p>

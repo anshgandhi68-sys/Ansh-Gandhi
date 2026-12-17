@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
+import { smoothScrollTo } from './SmoothScroll';
 
 /* ─────────────────────────── Data ─────────────────────────── */
 
@@ -380,7 +381,7 @@ export default function Journey() {
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const total = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + ((i + 0.5) / PHASES) * total, behavior: 'smooth' });
+    smoothScrollTo(top + ((i + 0.5) / PHASES) * total);
   };
 
   const m = focusIndex >= 0 ? MILESTONES[focusIndex] : null;

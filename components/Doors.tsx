@@ -5,6 +5,7 @@ import { Icon } from '@iconify/react';
 import { projects, openSourceExploration, Project } from '@/data/projects';
 import ProjectRoom from './ProjectRoom';
 import Reveal from './Reveal';
+import { lockScroll } from './SmoothScroll';
 
 /** Paint for each featured project's door. */
 const DOOR_PAINT: Record<string, { paint: string; dark: string }> = {
@@ -42,7 +43,7 @@ function Door({
       {/* Stone frame */}
       <div className="door-arch relative w-full aspect-[1/2] p-[7px] bg-gradient-to-b from-[#4a443e] via-[#34302b] to-[#26221f] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] group-focus-visible:ring-2 group-focus-visible:ring-amber">
         {/* The room behind the door */}
-        <div className="door-arch relative w-full h-full overflow-hidden bg-[#120e0b]">
+        <div className="door-opening door-arch relative w-full h-full overflow-hidden bg-[#120e0b]">
           <div
             className="door-glow absolute inset-0 opacity-60 group-hover:opacity-100"
             style={{
@@ -99,27 +100,129 @@ export default function Doors() {
   const featured = projects.filter((p) => p.featured);
   const hallway = projects.filter((p) => !p.featured);
   const [openingId, setOpeningId] = useState<string | null>(null);
+  const [entering, setEntering] = useState(false);
   const [active, setActive] = useState<Project | null>(null);
+  const [viaDoor, setViaDoor] = useState(false);
   const returnFocus = useRef<HTMLElement | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(setTimeout(fn, ms));
+  };
 
+  useEffect(() => {
+    const pending = timers.current;
+    return () => pending.forEach(clearTimeout);
+  }, []);
+
+  /**
+   * Walking through a door:
+   * 1. the other doors fall into darkness and the camera pushes toward the chosen one,
+   * 2. the door swings open and warm light pours out,
+   * 3. the light from the doorway grows until it fills the screen,
+   * 4. the room fades in behind it.
+   */
   const enter = useCallback((p: Project, el: HTMLElement, swing: boolean) => {
     returnFocus.current = el;
-    if (!swing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!swing || reduced) {
+      setViaDoor(false);
       setActive(p);
       return;
     }
+
+    const opening = el.querySelector<HTMLElement>('.door-opening');
+    const grid = gridRef.current;
+    if (!opening || !grid) {
+      setViaDoor(false);
+      setActive(p);
+      return;
+    }
+
+    lockScroll(true);
+    setEntering(true);
     setOpeningId(p.id);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setActive(p), 620);
+
+    // Camera push toward the door
+    const g = grid.getBoundingClientRect();
+    const r0 = opening.getBoundingClientRect();
+    grid.style.transformOrigin = `${r0.left + r0.width / 2 - g.left}px ${r0.top + r0.height / 2 - g.top}px`;
+    grid.style.transition = 'transform 1.1s cubic-bezier(0.65, 0, 0.35, 1)';
+    grid.style.transform = 'scale(1.14)';
+
+    later(() => {
+      const r = opening.getBoundingClientRect();
+      const light = document.createElement('div');
+      light.setAttribute('aria-hidden', 'true');
+      Object.assign(light.style, {
+        position: 'fixed',
+        zIndex: '90',
+        left: `${r.left}px`,
+        top: `${r.top}px`,
+        width: `${r.width}px`,
+        height: `${r.height}px`,
+        borderRadius: '999px 999px 6px 6px',
+        pointerEvents: 'none',
+        background: '#0E0C0B',
+        overflow: 'hidden',
+      } as CSSStyleDeclaration);
+      const glow = document.createElement('div');
+      Object.assign(glow.style, {
+        position: 'absolute',
+        inset: '0',
+        background:
+          'radial-gradient(120% 85% at 50% 100%, rgba(255,222,180,1), rgba(255,160,80,0.85) 35%, rgba(150,70,25,0.45) 70%, rgba(40,20,10,0.1) 100%)',
+      } as CSSStyleDeclaration);
+      light.appendChild(glow);
+      document.body.appendChild(light);
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const grow = light.animate(
+        [
+          { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: '999px 999px 6px 6px' },
+          {
+            left: `${-vw * 0.15}px`,
+            top: `${-vh * 0.25}px`,
+            width: `${vw * 1.3}px`,
+            height: `${vh * 1.5}px`,
+            borderRadius: `${vw}px ${vw}px 0px 0px`,
+          },
+        ],
+        { duration: 900, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }
+      );
+      glow.animate(
+        [{ opacity: 1, filter: 'brightness(1)' }, { opacity: 1, filter: 'brightness(1.12)', offset: 0.5 }, { opacity: 0 }],
+        { duration: 900, easing: 'ease-in-out', fill: 'forwards' }
+      );
+
+      grow.onfinish = () => {
+        setViaDoor(true);
+        setActive(p);
+        // the room is now mounted underneath; let the light settle away
+        requestAnimationFrame(() => {
+          const fade = light.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 500,
+            easing: 'ease-out',
+            fill: 'forwards',
+          });
+          fade.onfinish = () => light.remove();
+        });
+        // reset the hallway behind the room
+        grid.style.transition = 'none';
+        grid.style.transform = '';
+        setEntering(false);
+      };
+    }, 520);
   }, []);
 
   const close = useCallback(() => {
     setActive(null);
-    setOpeningId(null);
-    requestAnimationFrame(() => returnFocus.current?.focus());
+    lockScroll(false);
+    // the door swings shut once you're back in the hallway
+    later(() => setOpeningId(null), 250);
+    requestAnimationFrame(() => returnFocus.current?.focus({ preventScroll: true }));
   }, []);
 
   return (
@@ -149,7 +252,13 @@ export default function Doors() {
           </p>
         </Reveal>
 
-        <Reveal delay={120} className="mt-16 md:mt-20 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-x-6 sm:gap-x-8 lg:gap-x-10 gap-y-14 max-w-6xl mx-auto">
+        <Reveal delay={120} className="mt-16 md:mt-20 max-w-6xl mx-auto">
+          <div
+            ref={gridRef}
+            className={`grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-x-6 sm:gap-x-8 lg:gap-x-10 gap-y-14 will-change-transform ${
+              entering ? 'doors-entering' : ''
+            }`}
+          >
           {featured.map((p) => (
             <Door
               key={p.id}
@@ -158,6 +267,7 @@ export default function Doors() {
               onEnter={(proj, el) => enter(proj, el, true)}
             />
           ))}
+          </div>
         </Reveal>
 
         {/* Hallway: the remaining rooms */}
@@ -215,6 +325,7 @@ export default function Doors() {
       {active && (
         <ProjectRoom
           project={active}
+          viaDoor={viaDoor}
           onClose={close}
           onNavigate={(p) => setActive(p)}
         />
