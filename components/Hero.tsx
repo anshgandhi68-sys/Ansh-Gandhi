@@ -42,16 +42,18 @@ const stats = [
   { value: '2', label: 'Ventures founded' },
 ];
 
-/** Cut-out portrait: rises in, floats, follows the cursor, and catches the lamp light. */
+/**
+ * Black-and-white cut-out standing on the bottom edge of the hero.
+ * It rises out of the floor on load, breathes slowly, and turns a little toward the cursor.
+ */
 function HeroPortrait() {
   const tiltRef = useRef<HTMLDivElement>(null);
-  const haloRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     const tilt = tiltRef.current;
-    const halo = haloRef.current;
-    if (!tilt || !halo) return;
+    if (!tilt) return;
 
     let tx = 0;
     let ty = 0;
@@ -59,84 +61,57 @@ function HeroPortrait() {
     let cy = 0;
     let raf = 0;
     const onMove = (e: PointerEvent) => {
-      tx = e.clientX / window.innerWidth - 0.5;
-      ty = e.clientY / window.innerHeight - 0.5;
+      const r = tilt.getBoundingClientRect();
+      // -1 … 1 relative to the portrait's head, clamped so far-away cursors don't over-rotate
+      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)));
+      ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.3)) / (window.innerHeight / 2)));
+    };
+    const onLeave = () => {
+      tx = 0;
+      ty = 0;
     };
     const loop = () => {
-      cx += (tx - cx) * 0.06;
-      cy += (ty - cy) * 0.06;
-      // Scroll drift only where the portrait sits beside the copy; on phones it would slide off the section.
-      const scroll = window.innerWidth >= 1024 ? Math.min(window.scrollY, window.innerHeight) : 0;
-      tilt.style.transform = `translate3d(${cx * -22}px, ${cy * -14 + scroll * 0.14}px, 0) rotateY(${cx * 9}deg) rotateX(${cy * -6}deg)`;
-      halo.style.transform = `translate3d(${cx * 30}px, ${cy * 20 + scroll * 0.06}px, 0)`;
+      cx += (tx - cx) * 0.05;
+      cy += (ty - cy) * 0.05;
+      tilt.style.transform = `translateX(${cx * 10}px) rotateY(${cx * 8}deg) rotateX(${cy * -3}deg)`;
       raf = requestAnimationFrame(loop);
     };
     window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
     raf = requestAnimationFrame(loop);
     return () => {
       window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onLeave);
       cancelAnimationFrame(raf);
     };
   }, []);
 
   return (
-    <div className="relative mx-auto w-full max-w-[520px] aspect-[1008/1024] [perspective:1200px]">
-      {/* Lamp-lit halo + slow ring behind the head */}
-      <div ref={haloRef} aria-hidden="true" className="absolute inset-0 will-change-transform">
-        <div
-          className="absolute left-1/2 top-[38%] w-[78%] aspect-square rounded-full halo-breathe"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(255,196,120,0.38) 0%, rgba(255,170,90,0.14) 38%, transparent 68%)',
-          }}
-        />
-        <div className="absolute left-1/2 top-[38%] w-[70%] aspect-square -translate-x-1/2 -translate-y-1/2">
-        <div
-          className="w-full h-full rounded-full animate-[spin-slow_40s_linear_infinite] opacity-70"
-          style={{
-            background:
-              'conic-gradient(from 0deg, transparent 0deg, rgba(255,213,154,0.55) 40deg, transparent 110deg, transparent 200deg, rgba(255,213,154,0.25) 250deg, transparent 320deg)',
-            WebkitMask: 'radial-gradient(circle, transparent 68.5%, #000 69%, #000 70%, transparent 70.5%)',
-            mask: 'radial-gradient(circle, transparent 68.5%, #000 69%, #000 70%, transparent 70.5%)',
-          }}
-        />
-        </div>
-      </div>
+    <div
+      className="relative z-[5] mt-auto mx-auto w-[92%] max-w-[460px] aspect-[1008/1024] pointer-events-none select-none
+        lg:absolute lg:mt-0 lg:mx-0 lg:bottom-0 lg:right-[max(1rem,calc((100vw-1400px)/2+1rem))] lg:w-auto lg:max-w-none lg:h-[70%] xl:h-[84%] lg:max-h-[860px]"
+    >
+      {/* Soft wall light behind the shoulders, so the dark suit still reads against the dark room */}
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-[8%] -translate-x-1/2 w-[120%] h-[95%]"
+        style={{ background: 'radial-gradient(closest-side, rgba(243,237,228,0.085), rgba(243,237,228,0.03) 55%, transparent)' }}
+      />
 
-      {/* Floor glow + contact shadow */}
-      <div aria-hidden="true" className="absolute left-1/2 -translate-x-1/2 bottom-[-4%] w-[90%] h-[12%] rounded-[50%] bg-amber/[0.10] blur-2xl" />
-
-      <div className="portrait-in absolute inset-0">
-        <div ref={tiltRef} className="absolute inset-0 will-change-transform [transform-style:preserve-3d]">
-          <div className="float-y absolute inset-0">
+      <div className="portrait-rise absolute inset-0 [perspective:1200px]">
+        <div ref={tiltRef} className="absolute inset-0 origin-bottom will-change-transform">
+          <div className="portrait-breathe absolute inset-0 origin-bottom">
             <img
               src="/images/ansh-gandhi-cutout.webp"
               alt="Ansh Gandhi — Founder, Technology Builder and Independent Researcher"
               width={1008}
               height={1024}
               fetchPriority="high"
-              className="absolute inset-0 w-full h-full object-contain select-none"
               draggable={false}
-              style={{
-                filter:
-                  'drop-shadow(0 0 1px rgba(255,214,160,0.55)) drop-shadow(-6px -4px 18px rgba(255,190,120,0.18)) drop-shadow(0 30px 40px rgba(0,0,0,0.55))',
-                WebkitMaskImage: 'linear-gradient(to bottom, #000 66%, transparent 96%)',
-                maskImage: 'linear-gradient(to bottom, #000 66%, transparent 96%)',
-              }}
+              className="absolute inset-0 w-full h-full object-contain object-bottom"
+              // nudged down a hair so the cut-out's hard bottom edge sits below the hero's edge
+              style={{ filter: 'grayscale(1) contrast(1.08) brightness(1.06)', transform: 'translateY(1%)' }}
             />
-            {/* Light sweep that only touches the person */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 overflow-hidden pointer-events-none"
-              style={{
-                WebkitMaskImage: 'url(/images/ansh-gandhi-cutout.webp)',
-                maskImage: 'url(/images/ansh-gandhi-cutout.webp)',
-                WebkitMaskSize: '100% 100%',
-                maskSize: '100% 100%',
-              }}
-            >
-              <div className="light-sweep absolute -inset-y-10 left-0 w-1/3 bg-gradient-to-r from-transparent via-[rgba(255,226,180,0.22)] to-transparent" />
-            </div>
           </div>
         </div>
       </div>
@@ -148,7 +123,7 @@ export default function Hero() {
   const typed = useTypewriter(PHRASES);
 
   return (
-    <section id="home" className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-16">
+    <section id="home" className="relative min-h-[100svh] flex flex-col overflow-hidden">
       {/* Wall panels + floor */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
         <div
@@ -162,9 +137,9 @@ export default function Hero() {
         <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[120vw] h-72 rounded-[50%] bg-amber/[0.05] blur-3xl" />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="relative z-10 flex-1 flex items-center w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-28 pb-12 lg:pb-24">
         {/* Copy */}
-        <div className="lg:col-span-7">
+        <div className="w-full lg:w-[58%]">
           <div className="hero-rise inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cream/10 bg-cream/[0.03] text-[11.5px] text-ash mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-amber" />
             Founder · Technology Builder · Independent Researcher
@@ -224,20 +199,10 @@ export default function Hero() {
             ))}
           </dl>
         </div>
-
-        {/* Portrait */}
-        <div className="lg:col-span-5 relative">
-          <HeroPortrait />
-        </div>
       </div>
 
-      <a
-        href="#ventures"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-2 text-[10.5px] uppercase tracking-[0.25em] text-ash hover:text-cream transition-colors"
-      >
-        Scroll
-        <span className="w-px h-8 bg-gradient-to-b from-cream/40 to-transparent" />
-      </a>
+      <HeroPortrait />
+
     </section>
   );
 }

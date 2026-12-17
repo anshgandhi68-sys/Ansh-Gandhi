@@ -319,38 +319,24 @@
 .hero-rise {
   animation: hero-rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes portrait-in {
-  from { opacity: 0; transform: translateY(70px) scale(0.95); filter: blur(16px) brightness(0.35); }
-  to { opacity: 1; transform: none; filter: none; }
+@keyframes portrait-rise {
+  from { clip-path: inset(100% 0 0 0); transform: translateY(8%); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
 }
-.portrait-in {
-  animation: portrait-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+.portrait-rise {
+  animation: portrait-rise 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
 }
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+@keyframes portrait-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
 }
-.float-y {
-  animation: float-y 7s ease-in-out infinite;
-}
-@keyframes halo-breathe {
-  0%, 100% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.75; }
-  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
-}
-.halo-breathe {
-  animation: halo-breathe 6s ease-in-out infinite;
-}
-@keyframes light-sweep {
-  0% { transform: translateX(-150%) skewX(-18deg); }
-  45%, 100% { transform: translateX(400%) skewX(-18deg); }
-}
-.light-sweep {
-  animation: light-sweep 7s cubic-bezier(0.45, 0, 0.2, 1) 2s infinite;
+.portrait-breathe {
+  animation: portrait-breathe 5s ease-in-out 2s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; filter: none; }
-  .hero-rise, .portrait-in, .float-y, .halo-breathe, .light-sweep, .room-letter, .room-stagger > * { animation: none !important; opacity: 1; filter: none; }
+  .hero-rise, .portrait-rise, .portrait-breathe, .room-letter, .room-stagger > * { animation: none !important; opacity: 1; filter: none; }
   .lamp-swing { animation: none; }
   .constellation-line { stroke-dashoffset: 0; }
 }
