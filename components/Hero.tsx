@@ -173,12 +173,21 @@ export default function Hero() {
                 <Icon icon="solar:arrow-right-linear" className="w-4 h-4" />
               </span>
             </a>
+            <Link
+              href="/resume"
+              className={`inline-flex items-center gap-2 px-5 py-[11px] rounded-full text-[13px] font-semibold border transition-colors duration-500 ${
+                dark
+                  ? 'border-cream/25 text-cream hover:bg-cream/[0.08]'
+                  : 'border-[#151311]/20 text-[#151311] hover:bg-[#151311]/[0.05]'
+              }`}
+            >
+              <Icon icon="solar:document-text-linear" className="w-4 h-4" />
+              Live resume
+            </Link>
             <a
               href="#ventures"
-              className={`px-5 py-3 rounded-full text-[13px] font-medium border transition-colors duration-500 ${
-                dark
-                  ? 'border-cream/20 text-cream hover:bg-cream/[0.06]'
-                  : 'border-transparent text-[#3b3732] hover:text-[#151311]'
+              className={`px-3 py-3 text-[13px] font-medium underline-offset-4 hover:underline transition-colors duration-500 ${
+                dark ? 'text-cream/75 hover:text-cream' : 'text-[#3b3732] hover:text-[#151311]'
               }`}
             >
               See my work
@@ -187,31 +196,38 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Portrait — in colour with the lights on, black and white with them off */}
+      {/* Portrait — in colour with the lights on, black and white with them off.
+          It stands on the bottom edge and fades into the floor instead of ending in a hard line. */}
       <div
-        className="portrait-rise relative z-[5] mt-auto mx-auto w-[92%] max-w-[440px] aspect-[1008/1024]
-          lg:absolute lg:mt-0 lg:mx-0 lg:bottom-[11%] lg:right-[6vw] lg:w-auto lg:max-w-none lg:h-[68%]"
+        className="portrait-rise relative z-[5] mt-auto mx-auto w-[94%] max-w-[460px] aspect-[1008/1024]
+          lg:absolute lg:mt-0 lg:mx-0 lg:bottom-0 lg:right-[5vw] lg:w-auto lg:max-w-none lg:h-[80%]"
       >
+        {/* Studio backdrop disc behind head and shoulders */}
+        <div
+          aria-hidden="true"
+          className="absolute left-1/2 top-[4%] -translate-x-1/2 w-[84%] aspect-square rounded-full transition-[background] duration-700"
+          style={{
+            background: dark
+              ? 'radial-gradient(circle at 50% 42%, rgba(243,237,228,0.075), rgba(243,237,228,0.035) 58%, rgba(243,237,228,0) 71%)'
+              : 'radial-gradient(circle at 50% 42%, #DCD7CF, #E1DDD6 58%, rgba(236,233,228,0) 71%)',
+          }}
+        />
         <img
-          src="/images/ansh-gandhi-cutout.webp"
+          src="/images/ansh-gandhi-portrait.webp"
           alt="Ansh Gandhi — Founder, Technology Builder and Independent Researcher"
           width={1008}
           height={1024}
           fetchPriority="high"
           draggable={false}
-          className="absolute inset-0 w-full h-full object-contain object-bottom select-none transition-[filter] duration-700 [clip-path:inset(0_0_1.2%_0)]"
-          style={{ filter: dark ? 'grayscale(1) contrast(1.06) brightness(1.04)' : 'none' }}
+          className="absolute inset-0 w-full h-full object-contain object-bottom select-none transition-[filter] duration-700"
+          style={{
+            filter: dark
+              ? 'grayscale(1) contrast(1.06) brightness(1.04)'
+              : 'drop-shadow(0 18px 28px rgba(40, 28, 16, 0.14))',
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 68%, transparent 99%)',
+            maskImage: 'linear-gradient(to bottom, #000 68%, transparent 99%)',
+          }}
         />
-        <Link
-          href="/resume"
-          className={`absolute left-[9%] bottom-[16%] px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors duration-500 ${
-            dark
-              ? 'bg-[#151311] text-cream border border-cream/25 hover:bg-black'
-              : 'bg-[#151311] text-white border border-white/10 hover:bg-black'
-          }`}
-        >
-          My live resume
-        </Link>
       </div>
 
       {/* Bottom strip */}
@@ -221,7 +237,7 @@ export default function Hero() {
         }`}
       >
         <span>Based in India · Building worldwide</span>
-        <a href="#ventures" className="absolute right-[5vw] flex items-center gap-1.5 hover:opacity-70 transition-opacity">
+        <a href="#ventures" className="absolute left-[5vw] flex items-center gap-1.5 hover:opacity-70 transition-opacity">
           Scroll to explore
           <Icon icon="solar:arrow-down-linear" className="w-3 h-3" />
         </a>
