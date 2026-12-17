@@ -3,178 +3,70 @@
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 import { interestItems } from '@/data/interests';
+import Reveal from './Reveal';
 
 export default function Interests() {
-  const [hoveredIndex, setHoveredIndex] = useState(0);
+  const [open, setOpen] = useState(interestItems[0].id);
 
   return (
-    <section id="interests" className="py-24 md:py-32 relative border-t border-ink/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 lg:mb-16 gap-6">
-          <div className="space-y-4 max-w-2xl">
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-coral" />
-              <span className="text-xs font-mono uppercase tracking-widest text-ink/60">
-                07 / Domains of Exploration
-              </span>
-            </div>
-            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tighter text-ink uppercase leading-[0.95]">
-              SELECTED <br />
-              <span className="text-coral">INTERESTS.</span>
-            </h2>
-            <p className="text-sm sm:text-base text-ink/75 leading-relaxed">
-              Curated intellectual vectors spanning technology creation, dimensional physics, and game-theoretic cognition.
-            </p>
-          </div>
+    <section id="interests" className="relative py-28 md:py-36 border-t border-cream/[0.06]">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <Reveal className="lg:col-span-4">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-ash">Selected interests</span>
+          <h2 className="mt-5 text-[clamp(36px,5vw,72px)] font-medium leading-[0.95] tracking-[-0.05em] text-cream">
+            What keeps <span className="text-cream/35">me up at night.</span>
+          </h2>
+        </Reveal>
 
-          <div className="hidden lg:flex items-center gap-2 text-xs font-mono text-ink/60">
-            <span className="px-3 py-1.5 rounded-full border border-ink/15 bg-white/40">
-              Interactive Horizontal Gallery &middot; Hover to expand
-            </span>
-          </div>
-        </div>
-
-        {/* Desktop Interactive Expanding Gallery (flex-1 to flex-4) */}
-        <div className="hidden lg:flex gap-3 h-[480px] w-full">
-          {interestItems.map((item, idx) => {
-            const isHovered = hoveredIndex === idx;
-            return (
-              <div
-                key={item.id}
-                onMouseEnter={() => setHoveredIndex(idx)}
-                onFocus={() => setHoveredIndex(idx)}
-                onClick={() => setHoveredIndex(idx)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setHoveredIndex(idx);
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                aria-expanded={isHovered}
-                aria-label={`Interest: ${item.title}`}
-                className={`relative rounded-3xl border border-ink/15 p-6 flex flex-col justify-between overflow-hidden cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] notched-box ${
-                  isHovered
-                    ? 'flex-[3.8] bg-white shadow-xl border-ink/30'
-                    : 'flex-[1] bg-white/40 hover:bg-white/70 shadow-xs'
-                }`}
-              >
-                {/* Background ambient glow */}
-                <div
-                  className="absolute inset-0 opacity-10 transition-opacity duration-500 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(circle at 50% 50%, ${item.accentColor}, transparent 75%)`,
-                  }}
-                />
-
-                {/* Top Bar */}
-                <div className="flex items-center justify-between border-b border-ink/10 pb-3 z-10">
-                  <span className="font-mono text-xs font-semibold text-ink/50">
-                    {item.number}
-                  </span>
-                  <div
-                    className="w-7 h-7 rounded-full flex items-center justify-center transition-transform duration-300"
-                    style={{
-                      backgroundColor: `${item.accentColor}20`,
-                      transform: isHovered ? 'scale(1.15)' : 'scale(1)',
-                    }}
+        <Reveal delay={100} className="lg:col-span-8">
+          <ul className="border-t border-cream/10">
+            {interestItems.map((item) => {
+              const isOpen = open === item.id;
+              return (
+                <li key={item.id} className="border-b border-cream/10">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(isOpen ? '' : item.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={`interest-${item.id}`}
+                    className="group w-full grid grid-cols-[3rem_1fr_auto] items-center gap-4 py-6 text-left"
                   >
-                    <Icon
-                      icon={item.icon}
-                      className="w-4 h-4"
-                      style={{ color: item.accentColor }}
-                    />
-                  </div>
-                </div>
-
-                {/* Compressed View (when not hovered) */}
-                {!isHovered && (
-                  <div className="my-auto py-8 flex flex-col items-center justify-center text-center">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-ink/40 writing-vertical-lr rotate-180 mb-4">
-                      {item.tag}
-                    </span>
-                    <h3 className="font-medium text-base text-ink uppercase tracking-tight writing-vertical-lr rotate-180">
-                      {item.title}
-                    </h3>
-                  </div>
-                )}
-
-                {/* Expanded View (when hovered) */}
-                {isHovered && (
-                  <div className="my-auto py-4 space-y-4 animate-fadeIn z-10 max-w-lg">
-                    <div className="space-y-1">
-                      <span className="text-[11px] font-mono uppercase tracking-widest text-ink/50 block">
-                        Category: {item.category}
-                      </span>
-                      <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-ink uppercase">
+                    <span className="text-[12px] text-ash tabular-nums">{item.number}</span>
+                    <span>
+                      <span className="block text-xl sm:text-2xl font-medium tracking-tight text-cream group-hover:text-lamp transition-colors">
                         {item.title}
-                      </h3>
+                      </span>
+                      <span className="block mt-0.5 text-[12px] text-ash">
+                        {item.category} · {item.tag}
+                      </span>
+                    </span>
+                    <Icon
+                      icon="solar:add-circle-linear"
+                      className={`w-6 h-6 text-cream/50 transition-transform duration-300 ${isOpen ? 'rotate-45 text-amber' : ''}`}
+                    />
+                  </button>
+                  <div
+                    id={`interest-${item.id}`}
+                    className="grid transition-[grid-template-rows] duration-500 ease-accordion"
+                    style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="pl-16 pb-7 pr-4 grid sm:grid-cols-[auto_1fr] gap-5 items-start">
+                        <span className="w-12 h-12 rounded-2xl bg-amber/10 text-amber grid place-items-center">
+                          <Icon icon={item.icon} className="w-6 h-6" />
+                        </span>
+                        <div>
+                          <p className="text-[16px] font-medium italic text-cream/90">{item.quote}</p>
+                          <p className="mt-2 text-[13.5px] leading-relaxed text-ash">{item.description}</p>
+                        </div>
+                      </div>
                     </div>
-
-                    <p className="text-base font-medium italic text-ink">
-                      {item.quote}
-                    </p>
-
-                    <p className="text-xs sm:text-sm text-ink/75 leading-relaxed font-normal">
-                      {item.description}
-                    </p>
                   </div>
-                )}
-
-                {/* Bottom Bar */}
-                <div className="pt-3 border-t border-ink/10 flex items-center justify-between text-xs font-mono text-ink/50 z-10">
-                  {isHovered ? (
-                    <>
-                      <span>Domain &middot; {item.tag}</span>
-                      <span className="text-ink font-semibold">Active Vector</span>
-                    </>
-                  ) : (
-                    <div className="w-full flex justify-center">
-                      <span className="text-[11px] font-mono text-ink/30">0{idx + 1}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Mobile Vertical View */}
-        <div className="lg:hidden space-y-4">
-          {interestItems.map((item, idx) => (
-            <div
-              key={item.id}
-              className="bg-white border border-ink/15 rounded-2xl p-6 shadow-xs notched-box space-y-3"
-            >
-              <div className="flex items-center justify-between border-b border-ink/10 pb-3">
-                <span className="font-mono text-xs font-semibold text-ink/50">
-                  {item.number} &middot; {item.tag}
-                </span>
-                <Icon
-                  icon={item.icon}
-                  className="w-5 h-5"
-                  style={{ color: item.accentColor }}
-                />
-              </div>
-
-              <h3 className="text-xl font-medium text-ink uppercase tracking-tight">
-                {item.title}
-              </h3>
-
-              <p className="text-xs font-medium italic text-ink/80">
-                {item.quote}
-              </p>
-
-              <p className="text-xs text-ink/70 leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

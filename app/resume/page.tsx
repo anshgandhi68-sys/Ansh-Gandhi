@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <div className="min-h-screen relative overflow-x-hidden">
+    <div className="min-h-screen relative overflow-x-hidden paper print:bg-white">
       <div className="print:hidden">
         <Navigation />
       </div>
