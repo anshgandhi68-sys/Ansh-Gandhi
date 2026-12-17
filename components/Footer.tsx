@@ -80,7 +80,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-20 select-none" aria-hidden="true">
-          <p className="text-[clamp(64px,17vw,260px)] font-medium leading-[0.8] tracking-[-0.07em] text-cream/[0.06]">
+          <p className="whitespace-nowrap pb-[0.08em] text-[clamp(44px,13.2vw,232px)] font-semibold leading-[0.9] tracking-[-0.055em] bg-gradient-to-b from-cream via-cream/80 to-cream/25 bg-clip-text text-transparent">
             Ansh Gandhi
           </p>
         </div>
