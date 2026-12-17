@@ -1,19 +1,75 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@iconify/react';
+import { lockScroll } from './SmoothScroll';
 
 const navItems = [
-  { name: 'About', href: '/#about', sectionId: 'about' },
+  { name: 'Home', href: '/#home', sectionId: 'home' },
   { name: 'Projects', href: '/#ventures', sectionId: 'ventures' },
+  { name: 'About', href: '/#about', sectionId: 'about' },
+  { name: 'Journey', href: '/#journey', sectionId: 'journey' },
   { name: 'Research', href: '/#research', sectionId: 'research' },
   { name: 'Milestones', href: '/#achievements', sectionId: 'achievements' },
-  { name: 'Journey', href: '/#journey', sectionId: 'journey' },
-  { name: 'Resume', href: '/resume', sectionId: 'resume' },
   { name: 'Contact', href: '/#contact', sectionId: 'contact' },
 ];
+
+const LAMP_RIGHT = 'clamp(150px, 24vw, 340px)';
+
+function useIstClock() {
+  const [time, setTime] = useState<string | null>(null);
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: 'Asia/Kolkata',
+    });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = setInterval(tick, 20_000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
+
+/** Pendant lamp hanging from the top bar. Click it to switch the room light. */
+function PendantLamp({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={on}
+      aria-label={on ? 'Switch the lamp off' : 'Switch the lamp on'}
+      title={on ? 'Lights off' : 'Lights on'}
+      className="lamp-swing absolute top-0 hidden md:flex flex-col items-center cursor-pointer"
+      style={{ right: LAMP_RIGHT }}
+    >
+      <span className="block w-px h-10 bg-gradient-to-b from-cream/5 to-cream/50" />
+      <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" className="-mt-px">
+        <defs>
+          <linearGradient id="lamp-shade" x1="0" x2="1">
+            <stop offset="0" stopColor="#2b2520" />
+            <stop offset="0.5" stopColor="#5a4b3e" />
+            <stop offset="1" stopColor="#221d19" />
+          </linearGradient>
+        </defs>
+        <rect x="14" y="0" width="6" height="5" rx="1" fill="#3a322b" />
+        <path d="M9 5 H25 L33 22 Q17 26 1 22 Z" fill="url(#lamp-shade)" />
+        <path d="M1 22 Q17 26 33 22" stroke="#7a6a5a" strokeWidth="0.8" fill="none" />
+      </svg>
+      <span
+        className={`-mt-2 block w-3.5 h-3.5 rounded-full transition-all duration-500 ${
+          on
+            ? 'bg-lamp shadow-[0_0_14px_6px_rgba(255,213,154,0.75),0_0_60px_22px_rgba(255,190,110,0.35)]'
+            : 'bg-cream/20'
+        }`}
+      />
+    </button>
+  );
+}
 
 export default function Navigation() {
   const pathname = usePathname();
@@ -21,76 +77,78 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [lightOn, setLightOn] = useState(true);
+  const time = useIstClock();
 
   useEffect(() => {
-    if (isResumePage) {
-      setActiveSection('resume');
-      return;
-    }
-
+    if (isResumePage) return;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-
-      const sections = ['home', 'about', 'ventures', 'research', 'achievements', 'journey', 'contact'];
-      for (const sectionId of [...sections].reverse()) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 200) {
-            setActiveSection(sectionId);
-            break;
-          }
+      setScrolled(window.scrollY > 24);
+      for (const item of [...navItems].reverse()) {
+        const el = document.getElementById(item.sectionId);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          setActiveSection(item.sectionId);
+          return;
         }
       }
+      setActiveSection('home');
     };
-
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isResumePage]);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
-    };
-    if (mobileMenuOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    if (!mobileMenuOpen) return;
+    lockScroll(true);
+    return () => lockScroll(false);
   }, [mobileMenuOpen]);
 
   return (
     <>
+      {/* The lamp's warm light cone, and a dimmer for "lights off" */}
+      {!isResumePage && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-[5] transition-opacity duration-700 print:hidden"
+            style={{
+              opacity: lightOn ? 1 : 0,
+              background: `radial-gradient(70vw 75vh at calc(100% - ${LAMP_RIGHT} - 17px) 0%, rgba(255, 200, 130, 0.11), rgba(255, 200, 130, 0.035) 45%, transparent 72%)`,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-[45] bg-black transition-opacity duration-700 print:hidden"
+            style={{ opacity: lightOn ? 0 : 0.4 }}
+          />
+        </>
+      )}
+
       <header
-        className={`fixed top-5 md:top-7 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2.5rem)] max-w-6xl transition-all duration-300 ${
-          scrolled ? 'glass-nav-scrolled py-2.5 px-4 md:px-6 rounded-full' : 'glass-nav py-3 px-5 md:px-7 rounded-full'
+        className={`fixed top-0 inset-x-0 z-50 transition-colors duration-500 print:hidden ${
+          scrolled || isResumePage
+            ? 'bg-night/80 backdrop-blur-xl border-b border-cream/[0.06]'
+            : 'bg-transparent border-b border-transparent'
         }`}
       >
-        <div className="flex items-center justify-between">
-          {/* Brand Logo */}
-          <Link
-            href="/"
-            className="group flex items-center gap-2.5 text-ink hover:text-kelp transition-colors"
-          >
-            <div className="w-2.5 h-2.5 rounded-full bg-apricot group-hover:scale-125 transition-transform" />
-            <span className="font-semibold tracking-tight text-sm uppercase text-ink">
-              ANSH GANDHI
+        <div className="relative max-w-[1400px] mx-auto h-14 sm:h-16 px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5 text-cream" aria-label="Ansh Gandhi — home">
+            <span className="w-7 h-7 rounded-full bg-cream text-night grid place-items-center text-[11px] font-semibold tracking-tight">
+              AG
             </span>
+            <span className="hidden sm:block text-[13px] font-medium tracking-tight">Ansh Gandhi</span>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center space-x-1 lg:space-x-1.5">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5">
             {navItems.map((item) => {
-              const isActive = activeSection === item.sectionId;
+              const active = !isResumePage && activeSection === item.sectionId;
               return (
                 <Link
                   key={item.name}
                   href={item.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`px-3 py-1.5 rounded-full text-[13px] font-medium transition-all ${
-                    isActive
-                      ? 'bg-ink text-butter shadow-sm'
-                      : 'text-ink/75 hover:text-ink hover:bg-ink/[0.04]'
+                  className={`px-3 py-1.5 rounded-full text-[12.5px] transition-colors ${
+                    active ? 'text-cream bg-cream/[0.08]' : 'text-ash hover:text-cream'
                   }`}
                 >
                   {item.name}
@@ -99,83 +157,67 @@ export default function Navigation() {
             })}
           </nav>
 
-          {/* CTA & Mobile Hamburger */}
-          <div className="flex items-center gap-2.5">
+          {!isResumePage && <PendantLamp on={lightOn} onToggle={() => setLightOn((v) => !v)} />}
+
+          <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-2 pl-2.5 pr-3 py-1.5 rounded-full border border-cream/10 bg-night/60 backdrop-blur text-[11.5px] text-ash">
+              <span className="relative flex w-2 h-2">
+                <span className="absolute inset-0 rounded-full bg-emerald-400/60 animate-ping" />
+                <span className="relative w-2 h-2 rounded-full bg-emerald-400" />
+              </span>
+              <span className="text-cream/90">Open to work</span>
+              {time && (
+                <>
+                  <span className="text-cream/20">·</span>
+                  <span className="tabular-nums">{time} IST</span>
+                </>
+              )}
+            </div>
             <Link
               href={isResumePage ? '/#ventures' : '/resume'}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-butter hover:bg-kelp text-[12px] font-medium uppercase tracking-wider rounded-full transition-all duration-200 group shadow-sm hover:shadow"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream text-night text-[12px] font-semibold hover:bg-lamp transition-colors"
             >
-              <span>{isResumePage ? 'ALL PROJECTS' : 'LIVE RESUME'}</span>
-              <Icon
-                icon="solar:arrow-right-up-linear"
-                className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-              />
+              {isResumePage ? 'Projects' : 'Resume'}
+              <Icon icon="solar:arrow-right-up-linear" className="w-3.5 h-3.5" />
             </Link>
-
-            {/* Mobile menu toggle */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 text-ink hover:bg-ink/[0.05] rounded-full transition-colors"
+              onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
+              className="lg:hidden w-9 h-9 rounded-full border border-cream/15 bg-night/60 grid place-items-center text-cream"
             >
               <Icon
-                icon={mobileMenuOpen ? 'solar:close-square-linear' : 'solar:hamburger-menu-linear'}
-                className="w-6 h-6"
+                icon={mobileMenuOpen ? 'solar:close-circle-linear' : 'solar:hamburger-menu-linear'}
+                className="w-5 h-5"
               />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-md md:hidden pt-24 px-6 pb-12 flex flex-col justify-between"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <div
-            className="bg-butter border border-ink/15 rounded-2xl p-6 shadow-2xl space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-ink/10 pb-3">
-              <span className="text-xs uppercase tracking-widest text-ink/50 font-mono">Navigation</span>
-              <span className="text-xs font-medium text-apricot">Ansh Gandhi</span>
-            </div>
-            <nav aria-label="Mobile navigation links" className="flex flex-col space-y-2">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 text-base font-medium text-ink hover:bg-ink/[0.04] rounded-lg transition-colors flex items-center justify-between"
-                >
-                  <span>{item.name}</span>
-                  <Icon icon="solar:arrow-right-linear" className="w-4 h-4 text-ink/40" />
-                </Link>
-              ))}
-            </nav>
-            <div className="pt-2 border-t border-ink/10">
-              <Link
-                href="/resume"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 bg-ink text-butter flex items-center justify-center gap-2 rounded-xl text-xs uppercase tracking-wider font-medium hover:bg-kelp transition-colors"
-              >
-                <span>OPEN LIVE RESUME</span>
-                <Icon icon="solar:arrow-right-up-linear" className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="text-center text-xs text-butter/80">
-            &copy; {new Date().getFullYear()} Ansh Gandhi &middot; Digital Identity
-          </div>
-        </div>
-      )}
+      {/* Mobile menu */}
+      <div
+        className={`lg:hidden fixed inset-0 z-[48] bg-night/95 backdrop-blur-xl transition-opacity duration-300 print:hidden ${
+          mobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        <nav aria-label="Mobile navigation" className="pt-24 px-6 flex flex-col">
+          {[...navItems, { name: 'Resume', href: '/resume', sectionId: 'resume' }].map((item, i) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-baseline gap-4 py-3 border-b border-cream/[0.07] text-3xl font-medium tracking-tight text-cream"
+            >
+              <span className="text-xs text-ash tabular-nums">0{i + 1}</span>
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+      </div>
     </>
   );
 }

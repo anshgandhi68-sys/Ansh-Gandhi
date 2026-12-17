@@ -3,91 +3,97 @@
 import React from 'react';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
-import { socialLinks } from '@/data/social-links';
+import { socialLinks, contactDetails } from '@/data/social-links';
+import { smoothScrollTo } from './SmoothScroll';
+
+const columns = [
+  {
+    title: 'Navigate',
+    links: [
+      { label: 'Projects', href: '/#ventures' },
+      { label: 'About', href: '/#about' },
+      { label: 'Journey', href: '/#journey' },
+      { label: 'Research', href: '/#research' },
+      { label: 'Milestones', href: '/#achievements' },
+      { label: 'Resume', href: '/resume' },
+    ],
+  },
+  {
+    title: 'Ventures',
+    links: socialLinks
+      .filter((s) => s.category === 'venture')
+      .map((s) => ({ label: s.note ? `${s.name} (${s.note.replace('Old name: ', 'old name: ')})` : s.name, href: s.url })),
+  },
+  {
+    title: 'Elsewhere',
+    links: socialLinks
+      .filter((s) => s.category !== 'venture')
+      .map((s) => ({ label: s.name, href: s.url })),
+  },
+];
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="bg-ink text-butter pt-20 pb-12 relative overflow-hidden border-t border-ink/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Row: Brand & Back to Top */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between pb-12 border-b border-butter/10 gap-6">
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-widest text-lemon">
-              Official Digital Identity
-            </span>
-            <p className="text-sm text-butter/75">
-              &ldquo;Ideas into ventures. Curiosity beyond boundaries.&rdquo;
+    <footer className="relative bg-night text-cream border-t border-cream/[0.06] print:hidden">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-20 pb-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h4 className="text-[11px] uppercase tracking-[0.25em] text-ash">{col.title}</h4>
+              <ul className="mt-5 space-y-2.5">
+                {col.links.map((l) => {
+                  const external = l.href.startsWith('http');
+                  return (
+                    <li key={l.label}>
+                      {external ? (
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[13.5px] text-cream/75 hover:text-lamp transition-colors"
+                        >
+                          {l.label}
+                        </a>
+                      ) : (
+                        <Link href={l.href} className="text-[13.5px] text-cream/75 hover:text-lamp transition-colors">
+                          {l.label}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <h4 className="text-[11px] uppercase tracking-[0.25em] text-ash">Say hello</h4>
+            <a
+              href={`mailto:${contactDetails.email}`}
+              className="mt-5 block text-[13.5px] text-cream/75 hover:text-lamp transition-colors break-all"
+            >
+              {contactDetails.email}
+            </a>
+            <p className="mt-2 text-[13px] text-ash">
+              {contactDetails.location} · {contactDetails.timezone}
             </p>
           </div>
+        </div>
 
+        <div className="mt-20 select-none" aria-hidden="true">
+          <p className="text-[clamp(64px,17vw,260px)] font-medium leading-[0.8] tracking-[-0.07em] text-cream/[0.06]">
+            Ansh Gandhi
+          </p>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-cream/[0.07] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px] text-ash">
+          <p>© {new Date().getFullYear()} Ansh Gandhi. Designed &amp; built by hand.</p>
           <button
-            onClick={scrollToTop}
             type="button"
-            className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full border border-butter/20 text-xs font-mono uppercase tracking-wider text-butter hover:bg-butter/10 hover:border-lemon transition-all group"
+            onClick={() => smoothScrollTo(0)}
+            className="inline-flex items-center gap-1.5 text-[12px] font-normal hover:text-cream transition-colors"
           >
-            <span>BACK TO TOP</span>
-            <Icon
-              icon="solar:arrow-up-linear"
-              className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform text-lemon"
-            />
+            Back to top <Icon icon="solar:arrow-up-linear" className="w-3.5 h-3.5" />
           </button>
-        </div>
-
-        {/* Massive Editorial Identity Typography */}
-        <div className="py-12 md:py-16 select-none">
-          <h2 className="text-5xl sm:text-7xl md:text-9xl font-medium tracking-tighter text-butter uppercase leading-[0.88] hover:text-lemon transition-colors duration-500">
-            ANSH GANDHI.
-          </h2>
-          <p className="mt-4 text-xs sm:text-sm font-mono tracking-widest uppercase text-butter/60">
-            Founder (flomera.in &middot; Workivo) &middot; Technology Builder &middot; Independent Researcher
-          </p>
-        </div>
-
-        {/* Links & Attribution Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-8 border-t border-butter/10 items-center">
-          {/* Quick Navigation Links (6 cols) */}
-          <div className="md:col-span-6 flex flex-wrap gap-4 sm:gap-5 text-xs text-butter/80">
-            <Link href="/#about" className="hover:text-lemon transition-colors">About</Link>
-            <Link href="/#ventures" className="hover:text-lemon transition-colors">Projects</Link>
-            <Link href="/#research" className="hover:text-lemon transition-colors">Research</Link>
-            <Link href="/#achievements" className="hover:text-lemon transition-colors">Milestones</Link>
-            <Link href="/#journey" className="hover:text-lemon transition-colors">Journey</Link>
-            <Link href="/resume" className="text-lemon font-medium hover:underline transition-colors">Resume</Link>
-            <Link href="/#contact" className="hover:text-lemon transition-colors">Contact</Link>
-          </div>
-
-          {/* Social Profiles & Live Products (6 cols) */}
-          <div className="md:col-span-6 flex flex-wrap md:justify-end gap-2.5">
-            {socialLinks.map((s) => (
-              <a
-                key={s.name}
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 text-xs font-mono text-butter/80 hover:text-lemon transition-colors flex items-center gap-1.5"
-              >
-                <span>{s.name}</span>
-                <Icon icon="solar:arrow-right-up-linear" className="w-3 h-3 text-butter/50" />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Copyright & Brand Motto */}
-        <div className="mt-12 pt-6 border-t border-butter/5 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-butter/50 gap-4">
-          <p>
-            &copy; {new Date().getFullYear()} Ansh Gandhi. All rights reserved.
-          </p>
-          <p className="text-butter/70 font-sans italic">
-            &ldquo;Think beyond limits. Build what&apos;s next.&rdquo;
-          </p>
-          <p>
-            Next.js &amp; Vercel &middot; Verified Digital Identity
-          </p>
         </div>
       </div>
     </footer>

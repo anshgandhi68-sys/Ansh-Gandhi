@@ -185,36 +185,32 @@ export const projects: Project[] = [
     badge: 'IIT Bombay Techfest'
   },
   {
-    id: 'supply-chain-sentinel',
+    id: 'gridguard',
     number: '05',
-    title: 'SUPPLY CHAIN SENTINEL 2.0',
-    role: 'Lead Architect & Builder',
-    tagline: 'Evidence-Driven Software Supply-Chain Security Workstation',
+    title: 'GRIDGUARD',
+    role: 'System Architect & Lead',
+    tagline: 'Edge-First Industrial Microgrid Operating System',
     description:
-      'Zero-execution software supply-chain security workstation transforming dependency manifests, lockfiles, and GitHub Actions workflows into interactive spatial attack graphs and verified remediation proposals.',
+      'An edge-first industrial microgrid operating system and interactive simulator coordinating grid power, rooftop solar, battery storage, and diesel backup for India’s industrial MSME sector.',
     details: {
       problem:
-        'Modern applications inherit thousands of transitive dependencies and CI workflow permissions, exposing teams to malicious packages and CVE exploits when static checks execute untrusted install scripts.',
+        'Industrial MSMEs suffer costly downtime during grid outages and heavy diesel expense without coordinated telemetry across solar generation, battery banks, and priority manufacturing loads.',
       solution:
-        'Engineered a read-only static analysis workstation that parses lockfiles and GitHub Actions ASTs strictly as data, resolves Google OSV advisories, and decomposes findings into Observed Facts, Inferred Risks, and Unknowns.',
+        'Designed an edge-first microgrid concept with an interactive energy-flow and ROI simulator modeling outage scenarios, battery state-of-charge, and priority-based load management.',
       architecture:
-        'TypeScript and Next.js workstation integrating Google OSV API (api.osv.dev) SemVer boundaries across npm/PyPI/Go/crates.io/Maven, plausible attack-path blast-radius modeling, and a 113-test Vitest verification suite.',
+        'Interactive web telemetry simulator paired with a proposed industrial edge gateway architecture utilizing Modbus RTU/TCP and CAN bus telemetry.',
       impact:
-        'Live security workstation at supply-chain-tau-six.vercel.app enforcing honest absence reporting without executing untrusted code.'
+        'Live interactive demonstration and pitch platform at gridguard-one.vercel.app.'
     },
-    category: 'Cybersecurity & DevSecOps',
-    group: 'Security & DevOps',
-    tech: ['TypeScript', 'Next.js', 'Google OSV API', 'Attack Graph', 'GitHub Actions AST', 'Vitest (113 Tests)'],
-    websiteUrl: 'https://supply-chain-tau-six.vercel.app',
-    githubUrl: 'https://github.com/anshgandhi68-sys/supply-chain',
-    links: [
-      { label: 'Live Workstation', url: 'https://supply-chain-tau-six.vercel.app', kind: 'live' },
-      { label: 'GitHub', url: 'https://github.com/anshgandhi68-sys/supply-chain', kind: 'github' }
-    ],
+    category: 'CleanTech & Energy Systems',
+    group: 'Mobility & CleanTech',
+    tech: ['Next.js', 'Energy Modeling', 'ROI Simulator', 'Modbus RTU/TCP', 'CAN Telemetry', 'IoT Edge'],
+    websiteUrl: 'https://gridguard-one.vercel.app',
+    links: [{ label: 'Live Site', url: 'https://gridguard-one.vercel.app', kind: 'live' }],
     isExternalLink: true,
     featured: true,
-    accentColor: '#1E4D3B',
-    badge: 'Security Platform'
+    accentColor: '#D4A017',
+    badge: 'Microgrid OS'
   },
   {
     id: 'civora',
@@ -249,32 +245,36 @@ export const projects: Project[] = [
     badge: 'MCP Server · AI'
   },
   {
-    id: 'gridguard',
+    id: 'supply-chain-sentinel',
     number: '07',
-    title: 'GRIDGUARD',
-    role: 'System Architect & Lead',
-    tagline: 'Edge-First Industrial Microgrid Operating System',
+    title: 'SUPPLY CHAIN SENTINEL 2.0',
+    role: 'Lead Architect & Builder',
+    tagline: 'Evidence-Driven Software Supply-Chain Security Workstation',
     description:
-      'An edge-first industrial microgrid operating system and interactive simulator coordinating grid power, rooftop solar, battery storage, and diesel backup for India’s industrial MSME sector.',
+      'Zero-execution software supply-chain security workstation transforming dependency manifests, lockfiles, and GitHub Actions workflows into interactive spatial attack graphs and verified remediation proposals.',
     details: {
       problem:
-        'Industrial MSMEs suffer costly downtime during grid outages and heavy diesel expense without coordinated telemetry across solar generation, battery banks, and priority manufacturing loads.',
+        'Modern applications inherit thousands of transitive dependencies and CI workflow permissions, exposing teams to malicious packages and CVE exploits when static checks execute untrusted install scripts.',
       solution:
-        'Designed an edge-first microgrid concept with an interactive energy-flow and ROI simulator modeling outage scenarios, battery state-of-charge, and priority-based load management.',
+        'Engineered a read-only static analysis workstation that parses lockfiles and GitHub Actions ASTs strictly as data, resolves Google OSV advisories, and decomposes findings into Observed Facts, Inferred Risks, and Unknowns.',
       architecture:
-        'Interactive web telemetry simulator paired with a proposed industrial edge gateway architecture utilizing Modbus RTU/TCP and CAN bus telemetry.',
+        'TypeScript and Next.js workstation integrating Google OSV API (api.osv.dev) SemVer boundaries across npm/PyPI/Go/crates.io/Maven, plausible attack-path blast-radius modeling, and a 113-test Vitest verification suite.',
       impact:
-        'Live interactive demonstration and pitch platform at gridguard-one.vercel.app.'
+        'Live security workstation at supply-chain-tau-six.vercel.app enforcing honest absence reporting without executing untrusted code.'
     },
-    category: 'CleanTech & Energy Systems',
-    group: 'Mobility & CleanTech',
-    tech: ['Next.js', 'Energy Modeling', 'ROI Simulator', 'Modbus RTU/TCP', 'CAN Telemetry', 'IoT Edge'],
-    websiteUrl: 'https://gridguard-one.vercel.app',
-    links: [{ label: 'Live Site', url: 'https://gridguard-one.vercel.app', kind: 'live' }],
+    category: 'Cybersecurity & DevSecOps',
+    group: 'Security & DevOps',
+    tech: ['TypeScript', 'Next.js', 'Google OSV API', 'Attack Graph', 'GitHub Actions AST', 'Vitest (113 Tests)'],
+    websiteUrl: 'https://supply-chain-tau-six.vercel.app',
+    githubUrl: 'https://github.com/anshgandhi68-sys/supply-chain',
+    links: [
+      { label: 'Live Workstation', url: 'https://supply-chain-tau-six.vercel.app', kind: 'live' },
+      { label: 'GitHub', url: 'https://github.com/anshgandhi68-sys/supply-chain', kind: 'github' }
+    ],
     isExternalLink: true,
     featured: false,
-    accentColor: '#D4A017',
-    badge: 'Microgrid OS'
+    accentColor: '#1E4D3B',
+    badge: 'Security Platform'
   },
   {
     id: 'tracezero',
