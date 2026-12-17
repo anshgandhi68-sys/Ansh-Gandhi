@@ -12,7 +12,7 @@ const DOOR_PAINT: Record<string, { paint: string; dark: string }> = {
   workivo: { paint: '#A87634', dark: '#6B4A1E' },
   evalipie: { paint: '#5A3550', dark: '#381F31' },
   path: { paint: '#2F5A45', dark: '#1B3829' },
-  'supply-chain-sentinel': { paint: '#27354F', dark: '#161F31' },
+  gridguard: { paint: '#27354F', dark: '#161F31' },
   civora: { paint: '#34312F', dark: '#1D1B1A' },
 };
 const FALLBACK_PAINT = { paint: '#3A3430', dark: '#211D1A' };
