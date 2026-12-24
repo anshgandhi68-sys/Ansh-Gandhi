@@ -131,7 +131,7 @@ export const projects: Project[] = [
       solution:
         'Built Evalipie.in (wHACKiest 2026 Track 4) for WhatsApp voice onboarding, liveness-checked video rubric grading, HMAC-SHA256 signed QR Skill Cards, and Fair Wage Shield matching—paired with Evalipie Market for hyperlocal retail and <2s Hindi/Hinglish Voice Khata.',
       architecture:
-        'Next.js, TypeScript, Google Gemini (multimodal voice & video rubric evaluation), HMAC-SHA256 cryptographic signing, Haversine worker-job ranking, Transactional Outbox inventory safety, and Three.js 3D UI.',
+        'Next.js, Google Gemini (multimodal voice & video rubric evaluation), HMAC-SHA256 cryptographic signing, Haversine worker-job ranking, Transactional Outbox inventory safety, and Three.js 3D UI.',
       impact:
         'Live across evalipie.in, evalipie-market.vercel.app, and evalipie-in.vercel.app with end-to-end interactive studio demos.'
     },
@@ -166,13 +166,13 @@ export const projects: Project[] = [
       solution:
         'Modeled pedestrian corridors as a connected accessibility graph across 3 mobility profiles (PATH Navigate), paired with PATH Vision multimodal barrier reporting and PATH City Intelligence for urban planners.',
       architecture:
-        'Next.js, TypeScript, MapLibre GL JS, OpenStreetMap Nominatim + OSRM routing, GeoJSON/GPX exports, Amazon Bedrock multimodal adapter with manual fallback, Tarjan articulation-bridge bottleneck analysis, and RBAC city moderation.',
+        'Next.js, MapLibre GL JS, OpenStreetMap Nominatim + OSRM routing, GeoJSON/GPX exports, Amazon Bedrock multimodal adapter with manual fallback, Tarjan articulation-bridge bottleneck analysis, and RBAC city moderation.',
       impact:
         'Live interactive deployment at path-omega-sand.vercel.app covering 60+ Bengaluru & Mumbai metropolitan hubs.'
     },
     category: 'Mobility & Accessibility',
     group: 'Mobility & CleanTech',
-    tech: ['Next.js', 'TypeScript', 'MapLibre GL', 'OpenStreetMap / OSRM', 'Amazon Bedrock', 'Tarjan Graph'],
+    tech: ['Next.js', 'MapLibre GL', 'OpenStreetMap / OSRM', 'Amazon Bedrock', 'Tarjan Graph'],
     websiteUrl: 'https://path-omega-sand.vercel.app',
     githubUrl: 'https://github.com/anshgandhi68-sys/Path',
     links: [
@@ -226,13 +226,13 @@ export const projects: Project[] = [
       solution:
         'Built a zero-trust, strictly read-only MCP server mounted natively on FastAPI (/mcp) that exposes GitHub repository inspection, CI check-run diagnostics, and untrusted setup-doc parsing without shell execution.',
       architecture:
-        'Python FastAPI + Official MCP SDK v2 (mcp==2.3.0 Streamable HTTP), React 19 + TypeScript + Vite frontend, constant-time HMAC header auth, RS256 GitHub App token caching, path-traversal guards, regex secret redaction, and 41 passing CI tests.',
+        'Python FastAPI + Official MCP SDK v2 (mcp==2.3.0 Streamable HTTP), React 19 + Vite frontend, constant-time HMAC header auth, RS256 GitHub App token caching, path-traversal guards, regex secret redaction, and 41 passing CI tests.',
       impact:
         'Live at civora-ai-six.vercel.app with verified CI test suite and zero-trust least-privilege design.'
     },
     category: 'AI Engineering & Agents',
     group: 'AI & Agents',
-    tech: ['Python', 'FastAPI', 'MCP SDK v2', 'React 19', 'TypeScript', 'GitHub App RS256', 'Pytest (41 Tests)'],
+    tech: ['Python', 'FastAPI', 'MCP SDK v2', 'React 19', 'GitHub App RS256', 'Pytest (41 Tests)'],
     websiteUrl: 'https://civora-ai-six.vercel.app',
     githubUrl: 'https://github.com/anshgandhi68-sys/CIVORA',
     links: [
@@ -258,13 +258,13 @@ export const projects: Project[] = [
       solution:
         'Engineered a read-only static analysis workstation that parses lockfiles and GitHub Actions ASTs strictly as data, resolves Google OSV advisories, and decomposes findings into Observed Facts, Inferred Risks, and Unknowns.',
       architecture:
-        'TypeScript and Next.js workstation integrating Google OSV API (api.osv.dev) SemVer boundaries across npm/PyPI/Go/crates.io/Maven, plausible attack-path blast-radius modeling, and a 113-test Vitest verification suite.',
+        'Next.js workstation integrating Google OSV API (api.osv.dev) SemVer boundaries across npm/PyPI/Go/crates.io/Maven, plausible attack-path blast-radius modeling, and a 113-test Vitest verification suite.',
       impact:
         'Live security workstation at supply-chain-tau-six.vercel.app enforcing honest absence reporting without executing untrusted code.'
     },
     category: 'Cybersecurity & DevSecOps',
     group: 'Security & DevOps',
-    tech: ['TypeScript', 'Next.js', 'Google OSV API', 'Attack Graph', 'GitHub Actions AST', 'Vitest (113 Tests)'],
+    tech: ['Next.js', 'Google OSV API', 'Attack Graph', 'GitHub Actions AST', 'Vitest (113 Tests)'],
     websiteUrl: 'https://supply-chain-tau-six.vercel.app',
     githubUrl: 'https://github.com/anshgandhi68-sys/supply-chain',
     links: [
@@ -322,13 +322,13 @@ export const projects: Project[] = [
       solution:
         'Built two fast browser tools: LLM Playground for live Groq model experimentation and LLM Pipeline Explorer (SnAi) for step-by-step architectural visualization.',
       architecture:
-        'Zero-build static HTML5/CSS/JavaScript web applications deployed globally on Vercel edge CDN.',
+        'Zero-build static JavaScript web applications deployed globally on Vercel edge CDN.',
       impact:
         'Live interactive tools at llm-playground-virid.vercel.app and snai-game-1.vercel.app.'
     },
     category: 'AI Developer Tools',
     group: 'Tools & Labs',
-    tech: ['JavaScript', 'HTML5 / CSS3', 'Groq API', 'LLM Pipelines', 'Vercel Edge'],
+    tech: ['JavaScript', 'Groq API', 'LLM Pipelines', 'Vercel Edge'],
     websiteUrl: 'https://llm-playground-virid.vercel.app',
     secondaryUrl: 'https://snai-game-1.vercel.app',
     secondaryLabel: 'Pipeline Explorer',
@@ -395,7 +395,7 @@ export const projects: Project[] = [
     },
     category: 'FinTech & 3D Web',
     group: 'Tools & Labs',
-    tech: ['Three.js', 'Supabase', 'Vite', 'JavaScript', 'CSS3'],
+    tech: ['Three.js', 'Supabase', 'Vite', 'JavaScript'],
     websiteUrl: 'https://evalipie-in.vercel.app',
     links: [{ label: 'Live App', url: 'https://evalipie-in.vercel.app', kind: 'live' }],
     isExternalLink: true,

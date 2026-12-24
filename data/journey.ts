@@ -37,7 +37,7 @@ export const journeyPanels: JourneyPanel[] = [
     headline: 'Engineering practical software and intelligent agent pipelines.',
     summary: 'Synthesizing modern web technologies, AI agent loops, and security guardrails into tangible systems. From dependency vulnerability graphs to automated evaluation engines.',
     bulletPoints: [
-      'Full-stack application engineering (TypeScript, Next.js, Node.js)',
+      'Full-stack application engineering (Next.js, Node.js)',
       'Autonomous AI agent architectures and AST code intelligence',
       'Software supply chain cybersecurity and vulnerability mitigation'
     ],

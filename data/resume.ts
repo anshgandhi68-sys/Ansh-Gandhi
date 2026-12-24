@@ -141,7 +141,7 @@ export const resumeData = {
       name: 'EVALIPIE.IN & EVALIPIE MARKET',
       subtitle: 'Voice-First Skill Verification AI & Hyperlocal Retail OS',
       role: 'Creator & Systems Architect',
-      stack: ['Next.js', 'TypeScript', 'Google Gemini', 'WhatsApp AI', 'HMAC-SHA256', 'PostgreSQL', 'Three.js'],
+      stack: ['Next.js', 'Google Gemini', 'WhatsApp AI', 'HMAC-SHA256', 'PostgreSQL', 'Three.js'],
       links: [
         { label: 'evalipie.in', url: 'https://www.evalipie.in' },
         { label: 'Market OS', url: 'https://evalipie-market.vercel.app' },
@@ -162,7 +162,7 @@ export const resumeData = {
       name: 'PATH — JOURNEY CONTINUITY ENGINE',
       subtitle: 'Adaptive Accessible Pedestrian Navigation Platform',
       role: 'Creator & Full-Stack Architect',
-      stack: ['Next.js', 'TypeScript', 'MapLibre GL JS', 'OpenStreetMap / OSRM', 'Amazon Bedrock', 'Tarjan Graph'],
+      stack: ['Next.js', 'MapLibre GL JS', 'OpenStreetMap / OSRM', 'Amazon Bedrock', 'Tarjan Graph'],
       links: [
         { label: 'Live Platform', url: 'https://path-omega-sand.vercel.app' },
         { label: 'GitHub', url: 'https://github.com/anshgandhi68-sys/Path' }
@@ -180,7 +180,7 @@ export const resumeData = {
       name: 'SUPPLY CHAIN SENTINEL 2.0',
       subtitle: 'Static Dependency-Security & Attack-Graph Workstation',
       role: 'Lead Architect & Builder',
-      stack: ['TypeScript', 'Next.js', 'Google OSV API', 'Attack Graph', 'GitHub Actions AST', 'Vitest'],
+      stack: ['Next.js', 'Google OSV API', 'Attack Graph', 'GitHub Actions AST', 'Vitest'],
       links: [
         { label: 'Live Workstation', url: 'https://supply-chain-tau-six.vercel.app' },
         { label: 'GitHub', url: 'https://github.com/anshgandhi68-sys/supply-chain' }
@@ -198,7 +198,7 @@ export const resumeData = {
       name: 'CIVORA',
       subtitle: 'Zero-Trust Engineering MCP Server & Diagnostic UI',
       role: 'Creator & AI Systems Builder',
-      stack: ['Python', 'FastAPI', 'MCP SDK v2', 'React 19', 'TypeScript', 'GitHub App RS256', 'Pytest'],
+      stack: ['Python', 'FastAPI', 'MCP SDK v2', 'React 19', 'GitHub App RS256', 'Pytest'],
       links: [
         { label: 'Live Platform', url: 'https://civora-ai-six.vercel.app' },
         { label: 'GitHub', url: 'https://github.com/anshgandhi68-sys/CIVORA' }
@@ -249,7 +249,7 @@ export const resumeData = {
       name: 'LLM PLAYGROUND & PIPELINE EXPLORER',
       subtitle: 'Browser-Native Groq Console & Inference Visualizer',
       role: 'Builder',
-      stack: ['JavaScript', 'HTML5 / CSS3', 'Groq API', 'LLM Inference'],
+      stack: ['JavaScript', 'Groq API', 'LLM Inference'],
       links: [
         { label: 'LLM Playground', url: 'https://llm-playground-virid.vercel.app' },
         { label: 'Pipeline Explorer', url: 'https://snai-game-1.vercel.app' },
@@ -292,7 +292,7 @@ export const resumeData = {
   skills: [
     {
       category: 'Languages',
-      items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'HTML5', 'CSS3']
+      items: ['Python', 'JavaScript', 'SQL']
     },
     {
       category: 'Frontend & Mobile',
